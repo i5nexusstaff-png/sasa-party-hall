@@ -15,7 +15,7 @@ import { blurred, isVideo, still, video } from '../lib/media';
 import { site } from '../data/siteData';
 import { luxe } from '../utils/motion';
 
-const welcome = { id: 'welcome', welcome: true, img: '/home.webp', phone: '/home-phone.webp', alt: 'Flower-decorated stage with candles at SASA Party Hall, Valasaravakkam, Chennai' };
+const welcome = { id: 'welcome', welcome: true, img: '/home.webp', phone: '/home-phone.webp', alt: 'Banquet hall with rows of white chairs on both sides of the aisle at SASA Party Hall, Valasaravakkam, Chennai' };
 
 const fromAd = (ad) => ({
   ...ad,
@@ -34,7 +34,13 @@ const rise = (delay, start = true) => ({
 /** `start` is false while the stage curtain is still in front. */
 function Welcome({ start }) {
   return (
-    <div className="mx-auto w-full text-center">
+    <div className="relative isolate mx-auto w-full text-center">
+      {/* Soft shade behind the words only: the hall in the photo is bright */}
+      <div
+        aria-hidden="true"
+        className={`absolute -inset-x-5 -inset-y-14 -z-10 bg-[radial-gradient(closest-side,rgba(38,8,13,0.78),rgba(38,8,13,0.5)_55%,transparent)]
+                    transition-opacity duration-1000 lg:inset-x-[4%] lg:-inset-y-28 ${start ? '' : 'opacity-0'}`}
+      />
       <motion.h1
         initial="hidden"
         animate={start ? 'show' : 'hidden'}
