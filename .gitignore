@@ -1,6 +1,8 @@
 node_modules
 dist
 dist-ssr
+dist-admin
+dist-test
 *.local
 .env
 .env.*

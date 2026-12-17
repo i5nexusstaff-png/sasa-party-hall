@@ -1,205 +1,228 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import {
-  FaUser, FaPhone, FaEnvelope, FaCalendarAlt, FaUsers,
-  FaCommentDots, FaCheckCircle, FaWhatsapp,
+  FaUser, FaPhone, FaEnvelope, FaUsers, FaCommentDots, FaCheckCircle, FaWhatsapp, FaPaperPlane,
 } from 'react-icons/fa';
 import { eventTypes } from '../data/stats';
 import { site } from '../data/siteData';
+import { connected, rpc } from '../lib/api';
+import { billText } from '../lib/billing';
+import { longDate, rupees, slotName } from '../lib/booking';
+import Petals from './decor/Petals';
+import AcceptTerms from './booking/AcceptTerms';
+import Price from './booking/Price';
 
-const initial = {
-  name: '', phone: '', email: '', eventType: '',
-  eventDate: '', guests: '', message: '',
-};
+export const emptyForm = { name: '', phone: '', email: '', eventType: '', guests: '', message: '' };
+
+const fields = [
+  { name: 'name', label: 'Full Name', icon: FaUser, type: 'text', autoComplete: 'name', maxLength: 100 },
+  { name: 'phone', label: 'Phone Number', icon: FaPhone, type: 'tel', autoComplete: 'tel', maxLength: 15 },
+  { name: 'email', label: 'Email Address (optional)', icon: FaEnvelope, type: 'email', autoComplete: 'email', maxLength: 200 },
+  { name: 'guests', label: 'Expected Guests', icon: FaUsers, type: 'number', min: 1, max: 5000 },
+];
+
+const input =
+  'w-full rounded-xl border border-gold/50 bg-white/60 py-3 pr-4 text-dark outline-none transition ' +
+  'focus:border-maroon focus:ring-2 focus:ring-gold/40 dark:bg-dark/40 dark:text-cream dark:focus:border-gold';
+
+function whatsappLink(form, date, slot, bill, reference) {
+  const lines = [
+    '*Booking Request: SASA Party Hall*',
+    reference && `*Reference:* ${reference}`,
+    `*Date:* ${longDate(date)}`,
+    `*Slot:* ${slotName(slot)}`,
+    `*Name:* ${form.name}`,
+    `*Phone:* ${form.phone}`,
+    form.email && `*Email:* ${form.email}`,
+    `*Event Type:* ${form.eventType}`,
+    `*Expected Guests:* ${form.guests}`,
+    form.message && `*Message:* ${form.message}`,
+  ].filter(Boolean);
+  if (bill) lines.push('', '*Invoice (estimate)*', ...billText(bill));
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
 
 /**
- * Luxury booking form with client-side validation and a live booking summary.
- * On submit, the enquiry is sent straight to the venue's WhatsApp number as a
- * pre-filled message (opens WhatsApp Web / app).
+ * Customer details for the chosen date and slot. The request is saved for the
+ * hall to confirm; without a database it opens WhatsApp instead.
  */
-export default function BookingForm() {
-  const [form, setForm] = useState(initial);
+export default function BookingForm({ date, slot, price, original, bill, extras, form, setForm, sent, onSent, onRefused, onReset }) {
   const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [accepted, setAccepted] = useState(false);
+
+  useEffect(() => {
+    setErrors({});
+  }, [date, slot]);
+
+  // The form was much taller than the thank-you card that replaces it
+  const thanks = useRef(null);
+  useEffect(() => {
+    if (!sent) return;
+    thanks.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setAccepted(false); // the next request needs its own yes
+  }, [sent]);
 
   const update = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
-    setErrors({ ...errors, [e.target.name]: '' });
+    setErrors({ ...errors, [e.target.name]: '', submit: '' });
   };
 
   const validate = () => {
     const err = {};
     if (!form.name.trim()) err.name = 'Please enter your name';
-    if (!/^[0-9+\-\s]{7,15}$/.test(form.phone)) err.phone = 'Enter a valid phone number';
+    if (!/^[0-9+\- ]{7,15}$/.test(form.phone.trim())) err.phone = 'Enter a valid phone number';
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) err.email = 'Enter a valid email';
     if (!form.eventType) err.eventType = 'Select an event type';
-    if (!form.eventDate) err.eventDate = 'Choose an event date';
-    if (!form.guests || Number(form.guests) < 1) err.guests = 'Enter expected guests';
+    const g = Number(form.guests);
+    if (!Number.isInteger(g) || g < 1 || g > 5000) err.guests = 'Enter expected guests';
     setErrors(err);
-    return Object.keys(err).length === 0;
+    // The Send button is at the bottom: bring the first field to correct into view
+    const first = ['name', 'phone', 'email', 'guests', 'eventType'].find((k) => err[k]);
+    const field = first && document.getElementById(`f-${first}`);
+    field?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    field?.focus({ preventScroll: true });
+    return !first;
   };
 
-  const handleSubmit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (sending || !accepted || !validate()) return;
 
-    // Build a nicely formatted WhatsApp message with all the booking details.
-    const lines = [
-      '*New Booking Enquiry — SASA Party Hall*',
-      '',
-      `*Name:* ${form.name}`,
-      `*Phone:* ${form.phone}`,
-      form.email ? `*Email:* ${form.email}` : null,
-      `*Event Type:* ${form.eventType}`,
-      `*Event Date:* ${form.eventDate}`,
-      `*Expected Guests:* ${form.guests}`,
-      form.message ? `*Message:* ${form.message}` : null,
-    ].filter(Boolean);
+    if (!connected) {
+      const link = whatsappLink(form, date, slot, bill);
+      window.open(link, '_blank', 'noopener,noreferrer');
+      onSent({ link, bill });
+      return;
+    }
 
-    const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-
-    setSent(true);
-    setForm(initial);
+    setSending(true);
+    try {
+      const reference = await rpc('request_booking', {
+        p_date: date, p_slot: slot, p_name: form.name, p_phone: form.phone.trim(), p_email: form.email,
+        p_event_type: form.eventType, p_guests: Number(form.guests), p_message: form.message,
+        ...(bill && { p_extras: extras, p_total: bill.total }),
+      });
+      onSent({ reference, bill, link: whatsappLink(form, date, slot, bill, reference) });
+    } catch (err) {
+      setErrors({
+        submit: err.friendly
+          ? err.message
+          : `Your request was not sent. Check your internet and try again, or call ${site.phone}.`,
+      });
+      onRefused();
+    } finally {
+      setSending(false);
+    }
   };
-
-  const fields = [
-    { name: 'name', label: 'Full Name', icon: FaUser, type: 'text', placeholder: 'John Doe' },
-    { name: 'phone', label: 'Phone Number', icon: FaPhone, type: 'tel', placeholder: '+91 98765 43210' },
-    { name: 'email', label: 'Email Address (optional)', icon: FaEnvelope, type: 'email', placeholder: 'you@email.com' },
-    { name: 'eventDate', label: 'Event Date', icon: FaCalendarAlt, type: 'date' },
-    { name: 'guests', label: 'Expected Guests', icon: FaUsers, type: 'number', placeholder: '250' },
-  ];
 
   if (sent) {
     return (
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
+        ref={thanks}
+        initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="glass-light dark:bg-white/5 dark:border-white/10 rounded-3xl p-12 text-center"
+        role="status"
+        className="mx-auto max-w-3xl rounded-3xl border border-gold/40 bg-white p-8 text-center shadow-soft dark:bg-white/5 sm:p-12"
       >
-        <FaCheckCircle className="mx-auto text-6xl text-gold" />
-        <h3 className="mt-6 font-heading text-2xl font-bold text-dark dark:text-cream">
-          Enquiry Sent on WhatsApp!
-        </h3>
-        <p className="mt-3 text-dark/70 dark:text-cream/70">
-          Your booking details have been opened in WhatsApp — just hit send and our team will
-          confirm availability shortly. Didn't open?{' '}
-          <a
-            href={`https://wa.me/${site.whatsapp}`}
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium text-gold underline"
-          >
-            Message us directly
-          </a>
-          .
+        {createPortal(<Petals burst count={130} className="fixed inset-0 z-[70]" />, document.body)}
+        <FaCheckCircle className="mx-auto text-6xl text-maroon dark:text-gold" />
+        <h2 className="mt-6 text-2xl font-bold text-dark dark:text-cream sm:text-3xl">
+          {sent.reference ? 'Booking Request Received' : 'Send Your Request on WhatsApp'}
+        </h2>
+        <p className="mt-3 font-medium text-dark dark:text-cream">{longDate(date)}, {slotName(slot)}</p>
+        <p className="mx-auto mt-3 max-w-xl text-dark/75 dark:text-cream/75">
+          {sent.reference ? (
+            <>Your reference is <strong>{sent.reference}</strong>. We will call you to confirm. The date is
+              yours once we confirm your advance payment.</>
+          ) : (
+            <>Your details are ready in WhatsApp. Press send there and our team will confirm the date.</>
+          )}
         </p>
-        <button onClick={() => setSent(false)} className="btn-primary mt-8">
-          Make Another Booking
-        </button>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <a href={sent.link} target="_blank" rel="noreferrer" className="btn-primary max-sm:px-4">
+            <FaWhatsapp size={18} className="shrink-0" /> {sent.reference ? 'Message Us on WhatsApp' : 'Open WhatsApp'}
+          </a>
+          <button
+            type="button"
+            onClick={onReset}
+            className="btn border border-maroon text-maroon hover:bg-maroon hover:text-cream dark:border-gold dark:text-gold"
+          >
+            Choose Another Date
+          </button>
+        </div>
       </motion.div>
     );
   }
 
+  const error = (name) =>
+    errors[name] && (
+      <p id={`${name}-error`} className="mt-1 text-sm text-red-700 dark:text-red-300">{errors[name]}</p>
+    );
+  const aria = (name) => ({
+    'aria-invalid': Boolean(errors[name]),
+    'aria-describedby': errors[name] ? `${name}-error` : undefined,
+  });
+
   return (
-    <div className="grid gap-8 lg:grid-cols-5">
-      {/* Form */}
-      <form
-        onSubmit={handleSubmit}
-        noValidate
-        className="glass-light dark:bg-white/5 dark:border-white/10 rounded-3xl p-7 sm:p-9 lg:col-span-3"
-      >
-        <div className="grid gap-5 sm:grid-cols-2">
-          {fields.map((f) => (
-            <div key={f.name} className={f.name === 'email' ? 'sm:col-span-2' : ''}>
-              <label className="mb-1.5 block text-sm font-medium text-dark dark:text-cream">
-                {f.label}
-              </label>
-              <div className="relative">
-                <f.icon className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gold" />
-                <input
-                  name={f.name}
-                  type={f.type}
-                  value={form[f.name]}
-                  onChange={update}
-                  placeholder={f.placeholder}
-                  className="w-full rounded-xl border border-gold/20 bg-white/60 dark:bg-dark/40 py-3 pl-11 pr-4
-                             text-dark dark:text-cream outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30"
-                />
-              </div>
-              {errors[f.name] && <p className="mt-1 text-xs text-red-500">{errors[f.name]}</p>}
-            </div>
-          ))}
+    <form
+      onSubmit={submit}
+      noValidate
+      className="mx-auto w-full max-w-4xl rounded-3xl border border-gold/40 bg-white p-6 shadow-soft dark:bg-white/5 sm:p-10"
+    >
+      <h2 className="text-2xl font-bold text-dark dark:text-cream sm:text-3xl">Your Details</h2>
+      <p className="mt-2 font-medium text-maroon dark:text-gold">
+        {longDate(date)}, {slotName(slot)}{bill?.total != null ? `, total ${rupees(bill.total)}` : price != null && <>, <Price price={price} original={original} /></>}
+      </p>
 
-          {/* Event type select */}
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-dark dark:text-cream">Event Type</label>
-            <select
-              name="eventType"
-              value={form.eventType}
-              onChange={update}
-              className="w-full rounded-xl border border-gold/20 bg-white/60 dark:bg-dark/40 py-3 px-4
-                         text-dark dark:text-cream outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30"
-            >
-              <option value="">Select event</option>
-              {eventTypes.map((t) => <option key={t} value={t}>{t}</option>)}
-            </select>
-            {errors.eventType && <p className="mt-1 text-xs text-red-500">{errors.eventType}</p>}
+      <div className="mt-7 grid gap-5 sm:grid-cols-2">
+        {fields.map(({ name, label, icon: Icon, ...rest }) => (
+          <div key={name}>
+            <label htmlFor={`f-${name}`} className="mb-1.5 block text-sm font-medium text-dark dark:text-cream">{label}</label>
+            <div className="relative">
+              <Icon className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-maroon dark:text-gold" />
+              <input id={`f-${name}`} name={name} value={form[name]} onChange={update} {...rest} {...aria(name)} className={`${input} pl-11`} />
+            </div>
+            {error(name)}
           </div>
+        ))}
+
+        <div className="sm:col-span-2">
+          <label htmlFor="f-eventType" className="mb-1.5 block text-sm font-medium text-dark dark:text-cream">Event Type</label>
+          <select id="f-eventType" name="eventType" value={form.eventType} onChange={update} {...aria('eventType')} className={`${input} pl-4 dark:[&>option]:bg-dark`}>
+            <option value="">Select event</option>
+            {eventTypes.map((t) => <option key={t} value={t}>{t}</option>)}
+          </select>
+          {error('eventType')}
         </div>
 
-        {/* Message */}
-        <div className="mt-5">
-          <label className="mb-1.5 block text-sm font-medium text-dark dark:text-cream">Message</label>
+        <div className="sm:col-span-2">
+          <label htmlFor="f-message" className="mb-1.5 block text-sm font-medium text-dark dark:text-cream">Message (optional)</label>
           <div className="relative">
-            <FaCommentDots className="pointer-events-none absolute left-4 top-4 text-gold" />
-            <textarea
-              name="message"
-              rows="4"
-              value={form.message}
-              onChange={update}
-              placeholder="Tell us about your dream event..."
-              className="w-full rounded-xl border border-gold/20 bg-white/60 dark:bg-dark/40 py-3 pl-11 pr-4
-                         text-dark dark:text-cream outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30"
-            />
+            <FaCommentDots className="pointer-events-none absolute left-4 top-4 text-maroon dark:text-gold" />
+            <textarea id="f-message" name="message" rows="4" maxLength={1500} value={form.message} onChange={update} className={`${input} pl-11`} />
           </div>
         </div>
+      </div>
 
-        <button type="submit" className="btn-primary mt-6 w-full">
-          <FaWhatsapp size={18} /> Send Enquiry on WhatsApp
-        </button>
-        <p className="mt-3 text-center text-xs text-dark/50 dark:text-cream/50">
-          Your details open in WhatsApp — send the message and we'll reply within 24 hours.
-        </p>
-      </form>
+      {errors.submit && (
+        <p role="alert" className="mt-5 rounded-xl border border-red-700/40 bg-red-50 p-4 text-sm text-red-800">{errors.submit}</p>
+      )}
 
-      {/* Live booking summary */}
-      <aside className="rounded-3xl bg-dark p-7 sm:p-9 text-cream lg:col-span-2">
-        <h3 className="font-heading text-xl font-bold text-gold">Booking Summary</h3>
-        <p className="mt-2 text-sm text-cream/60">A quick overview of your request.</p>
-        <dl className="mt-6 space-y-4 text-sm">
-          {[
-            ['Name', form.name],
-            ['Phone', form.phone],
-            ['Email', form.email],
-            ['Event', form.eventType],
-            ['Date', form.eventDate],
-            ['Guests', form.guests],
-          ].map(([label, value]) => (
-            <div key={label} className="flex justify-between gap-4 border-b border-white/10 pb-3">
-              <dt className="text-cream/60">{label}</dt>
-              <dd className="text-right font-medium text-cream">{value || '—'}</dd>
-            </div>
-          ))}
-        </dl>
-        <a
-          href={`tel:${site.phoneRaw}`}
-          className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-white/5 p-4 text-sm text-cream/80 transition hover:bg-white/10"
-        >
-          <FaPhone className="text-gold" /> Prefer to call? {site.phone}
-        </a>
-      </aside>
-    </div>
+      <AcceptTerms accepted={accepted} onChange={setAccepted} />
+
+      <button
+        type="submit"
+        disabled={sending || !accepted}
+        className="btn-primary mt-5 w-full max-sm:px-4 disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none disabled:after:hidden"
+      >
+        {connected ? <FaPaperPlane size={15} /> : <FaWhatsapp size={18} />}
+        {sending ? 'Sending…' : connected ? 'Send Booking Request' : 'Send Request on WhatsApp'}
+      </button>
+      <p className="mt-3 text-center text-sm text-dark/70 dark:text-cream/70">
+        No payment is taken now. We will call you to confirm the date.
+      </p>
+    </form>
   );
 }

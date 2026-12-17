@@ -12,7 +12,7 @@ export default function StatsCounter({ icon: Icon, value, suffix = '', label }) 
                       bg-gold-gradient text-dark text-2xl shadow-gold">
         <Icon />
       </div>
-      <div className="text-4xl sm:text-5xl font-bold text-gold font-heading">
+      <div className="text-4xl sm:text-5xl font-bold text-maroon dark:text-gold font-heading">
         {count.toLocaleString()}
         {suffix}
       </div>

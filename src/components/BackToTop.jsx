@@ -18,7 +18,7 @@ export default function BackToTop() {
           exit={{ opacity: 0, scale: 0 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
-          className="fixed bottom-6 left-6 z-40 grid h-12 w-12 place-items-center rounded-full
+          className="fixed bottom-6 left-6 z-40 hidden h-12 w-12 place-items-center rounded-full lg:grid
                      bg-gold-gradient text-dark shadow-gold transition-transform hover:-translate-y-1"
         >
           <FaArrowUp />

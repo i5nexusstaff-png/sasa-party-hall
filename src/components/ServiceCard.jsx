@@ -1,27 +1,24 @@
 import { motion } from 'framer-motion';
+import TiltCard from './TiltCard';
 import { zoomIn } from '../utils/motion';
 
-/**
- * Service card with gold icon badge, hover lift and accent border.
- */
+/** Service card: leans towards the pointer, icon badge fills with maroon on hover. */
 export default function ServiceCard({ icon: Icon, title, desc }) {
   return (
-    <motion.div
-      variants={zoomIn}
-      whileHover={{ y: -8 }}
-      className="group relative rounded-2xl bg-white dark:bg-dark-soft p-7 shadow-soft
-                 border border-transparent hover:border-gold/40 transition-all duration-300 overflow-hidden"
-    >
-      {/* Decorative corner glow */}
-      <span className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full
-                       bg-gold/10 blur-2xl transition-opacity group-hover:opacity-100 opacity-0" />
-      <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl
-                      bg-gold/10 text-gold text-2xl transition-colors duration-300
-                      group-hover:bg-gold-gradient group-hover:text-dark">
-        <Icon />
-      </div>
-      <h3 className="text-lg font-semibold text-dark dark:text-cream">{title}</h3>
-      <p className="mt-2 text-sm text-dark/70 dark:text-cream/70 leading-relaxed">{desc}</p>
+    <motion.div variants={zoomIn} className="group">
+      <TiltCard className="max-sm:flex max-sm:items-center max-sm:gap-4 p-4 sm:rounded-2xl sm:border sm:border-gold/25 sm:bg-white sm:p-7 sm:shadow-soft sm:hover:border-gold sm:dark:bg-dark-soft lg:p-8">
+        <div
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-maroon/10 text-xl sm:mb-5 sm:h-14 sm:w-14 sm:text-2xl text-maroon
+                     transition-colors duration-500 group-hover:bg-maroon group-hover:text-gold-light
+                     dark:bg-gold/10 dark:text-gold dark:group-hover:bg-maroon dark:group-hover:text-gold-light"
+        >
+          <Icon />
+        </div>
+        <div className="min-w-0">
+          <h3 className="text-lg font-semibold text-dark dark:text-cream">{title}</h3>
+          <p className="mt-0.5 text-sm leading-relaxed text-dark/75 dark:text-cream/75 sm:mt-2">{desc}</p>
+        </div>
+      </TiltCard>
     </motion.div>
   );
 }

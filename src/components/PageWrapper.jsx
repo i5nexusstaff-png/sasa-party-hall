@@ -4,7 +4,7 @@
  */
 export default function PageWrapper({ children, noPad = false }) {
   return (
-    <main className={`page-enter ${noPad ? '' : 'pt-20'}`}>
+    <main className={`page-enter overflow-x-clip ${noPad ? '' : 'pt-20'}`}>
       {children}
     </main>
   );

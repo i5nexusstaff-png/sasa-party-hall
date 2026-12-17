@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FaBars, FaTimes, FaMoon, FaSun, FaCalendarAlt, FaInstagram } from 'react-icons/fa';
+import { FaBars, FaTimes, FaMoon, FaSun, FaCalendarAlt } from 'react-icons/fa';
+import SocialLinks from './SocialLinks';
 import { useScrollPosition } from '../hooks/useScrollPosition';
 import { useTheme } from '../context/ThemeContext';
 import { site } from '../data/siteData';
@@ -11,11 +12,13 @@ const links = [
   { name: 'About', path: '/about' },
   { name: 'Services', path: '/services' },
   { name: 'Gallery', path: '/gallery' },
-  { name: 'Booking / Contact', path: '/booking' },
+  { name: 'Booking', path: '/booking' },
+  { name: 'Contact', path: '/contact' },
 ];
 
 /**
- * Sticky navbar — transparent on top of the hero, solid once scrolled.
+ * Sticky navbar — a maroon beam (the logo's own background on Instagram) with a
+ * gold edge; the thoranam hangs from it. Slimmer once scrolled.
  * Includes logo, desktop links, theme toggle, Book-Now CTA and mobile menu.
  */
 export default function Navbar() {
@@ -26,25 +29,26 @@ export default function Navbar() {
 
   const linkClass = ({ isActive }) =>
     `relative font-medium transition-colors duration-300 hover:text-gold
-     ${isActive ? 'text-gold' : scrolled ? 'text-dark dark:text-cream' : 'text-cream'}
+     ${isActive ? 'text-gold' : 'text-cream'}
      after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:bg-gold after:transition-all
      ${isActive ? 'after:w-full' : 'after:w-0 hover:after:w-full'}`;
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300
-        ${scrolled ? 'bg-white/90 dark:bg-dark/90 backdrop-blur-md shadow-soft py-3' : 'bg-transparent py-5'}`}
+        border-b-2 border-gold/70 bg-maroon-deep ${scrolled ? 'py-2.5 shadow-lg' : 'py-[1.1875rem]'}`}
     >
       <nav className="container-x flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5">
           <img
-            src="/logo-mark.png"
+            src="/logo-mark.webp"
+            width="400"
+            height="109"
             alt="SASA Party Hall logo"
-            onError={(e) => { e.currentTarget.src = '/logo.svg'; }}
             className="h-9 w-auto sm:h-10 drop-shadow"
           />
-          <span className={`hidden sm:block text-[10px] font-body font-medium tracking-[0.3em] text-gold`}>
+          <span className="hidden sm:block lg:hidden xl:block text-[10px] font-body font-medium tracking-[0.3em] text-gold">
             PARTY&nbsp;HALL
           </span>
         </Link>
@@ -60,27 +64,22 @@ export default function Navbar() {
 
         {/* Right actions */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <a
-            href={site.social.instagram}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Follow us on Instagram"
-            className={`grid h-10 w-10 place-items-center rounded-full transition-colors
-              ${scrolled ? 'text-dark dark:text-cream hover:bg-gold/10' : 'text-cream hover:bg-white/10'}`}
-          >
-            <FaInstagram size={19} />
-          </a>
+          {/* Little room on phones and small laptops: there, the others are in the menu and footer */}
+          <SocialLinks
+            linkClass={(name) =>
+              `h-10 w-10 place-items-center rounded-full transition-colors text-cream hover:bg-white/10
+               ${name === 'Instagram' ? 'grid' : 'hidden md:grid lg:hidden xl:grid'}`}
+          />
 
           <button
             onClick={toggleTheme}
             aria-label="Toggle dark mode"
-            className={`grid h-10 w-10 place-items-center rounded-full transition-colors
-              ${scrolled ? 'text-dark dark:text-cream hover:bg-gold/10' : 'text-cream hover:bg-white/10'}`}
+            className="grid h-10 w-10 place-items-center rounded-full transition-colors text-cream hover:bg-white/10"
           >
             {theme === 'light' ? <FaMoon /> : <FaSun />}
           </button>
 
-          <Link to="/booking" className="btn-primary hidden sm:inline-flex px-5 py-2.5 text-sm">
+          <Link to="/booking" className="btn-primary hidden whitespace-nowrap sm:inline-flex px-5 py-2.5 text-sm">
             <FaCalendarAlt size={13} /> Book Now
           </Link>
 
@@ -88,8 +87,7 @@ export default function Navbar() {
           <button
             onClick={() => setOpen(true)}
             aria-label="Open menu"
-            className={`grid h-10 w-10 place-items-center rounded-full lg:hidden
-              ${scrolled ? 'text-dark dark:text-cream' : 'text-cream'}`}
+            className="grid h-10 w-10 place-items-center rounded-full lg:hidden text-cream"
           >
             <FaBars size={20} />
           </button>
@@ -108,32 +106,38 @@ export default function Navbar() {
             <motion.aside
               initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.3 }}
-              className="fixed right-0 top-0 z-50 h-full w-72 bg-white dark:bg-dark-soft p-8 shadow-2xl lg:hidden"
+              className="fixed right-0 top-0 z-50 h-[100dvh] w-[min(19rem,82vw)] overflow-y-auto border-l border-gold/60 bg-maroon-gradient p-7 text-cream shadow-2xl lg:hidden"
             >
-              <div className="mb-10 flex items-center justify-between">
-                <span className="font-heading text-lg font-bold text-dark dark:text-cream">Menu</span>
-                <button onClick={() => setOpen(false)} aria-label="Close menu" className="text-gold">
+              <div className="mb-6 flex items-center justify-between">
+                <img src="/logo-mark.webp" width="400" height="109" alt="SASA Party Hall" className="h-9 w-auto" />
+                <button onClick={() => setOpen(false)} aria-label="Close menu" className="-mr-2 grid h-11 w-11 place-items-center text-gold">
                   <FaTimes size={22} />
                 </button>
               </div>
-              <ul className="space-y-5">
+              <ul className="divide-y divide-gold/25">
                 {links.map((l) => (
                   <li key={l.path}>
                     <NavLink
                       to={l.path}
                       onClick={() => setOpen(false)}
                       className={({ isActive }) =>
-                        `block text-lg font-medium ${isActive ? 'text-gold' : 'text-dark dark:text-cream'}`}
+                        `block py-3.5 font-heading text-xl ${isActive ? 'text-gold-light' : 'text-cream'}`}
                     >
                       {l.name}
                     </NavLink>
                   </li>
                 ))}
               </ul>
-              <Link to="/booking" onClick={() => setOpen(false)} className="btn-primary mt-10 w-full">
+              <Link to="/booking" onClick={() => setOpen(false)} className="btn-primary mt-7 w-full">
                 Book Now
               </Link>
-              <p className="mt-8 text-sm text-dark/60 dark:text-cream/60">{site.phone}</p>
+              <div className="mt-8 flex gap-3">
+                <SocialLinks
+                  linkClass="grid h-11 w-11 place-items-center rounded-full border border-gold/50 text-gold
+                             hover:bg-gold hover:text-dark"
+                />
+              </div>
+              <p className="mt-6 text-sm text-cream/80">{site.phone}</p>
             </motion.aside>
           </>
         )}

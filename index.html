@@ -5,51 +5,32 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Primary SEO meta tags -->
-    <title>SASA Party Hall | Luxury Event Venue & Wedding Hall</title>
-    <meta name="description" content="SASA Party Hall — a premium air-conditioned luxury event venue for weddings, receptions, birthdays & corporate events. Creating memories for every celebration." />
-    <meta name="keywords" content="party hall, wedding hall, event venue, reception hall, banquet hall, SASA Party Hall, luxury venue" />
     <meta name="author" content="SASA Party Hall" />
-    <meta name="theme-color" content="#C8A95B" />
+    <meta name="theme-color" content="#4A0710" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="SASA Party Hall | Luxury Event Venue" />
-    <meta property="og:description" content="Creating Memories for Every Celebration. Premium luxury event venue for weddings, receptions and more." />
-    <meta property="og:image" content="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200" />
+    <!-- Title, description, link previews and structured data of each page: written by src/seo -->
+    <!--seo--><!--/seo-->
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SASA Party Hall | Luxury Event Venue" />
-    <meta name="twitter:description" content="Creating Memories for Every Celebration." />
-
-    <!-- Preload hero image for instant first paint -->
-    <link rel="preload" as="image" href="/home.jpg" />
+    <!-- Dark mode, before anything is drawn -->
+    <script>
+      try { if (localStorage.getItem('sasa-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Structured data for SEO -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "EventVenue",
-        "name": "SASA Party Hall",
-        "description": "Luxury event venue for weddings, receptions and celebrations.",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "123 Celebration Avenue",
-          "addressLocality": "Chennai",
-          "addressCountry": "IN"
-        },
-        "telephone": "+91 98765 43210"
-      }
-    </script>
+    <!-- Fetched alongside the page instead of holding it up -->
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Tamil:wght@600&display=swap" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Tamil:wght@600&display=swap" /></noscript>
+    <!-- Sections fade in with JavaScript; without it they are simply there -->
+    <noscript>
+      <style>
+        [style*='opacity:0'], [style*='clip-path'] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+        .curtain { display: none; }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
