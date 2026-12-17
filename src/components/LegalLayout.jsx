@@ -3,9 +3,10 @@ import PageBanner from './PageBanner';
 
 /**
  * Shared layout for legal pages (Privacy, Terms).
- * Renders a banner and a clean, readable prose section.
+ * Renders a banner and a clean, readable prose section: `sections` with headings,
+ * or `items`, a plain numbered list.
  */
-export default function LegalLayout({ title, image, sections, updated = 'January 2026' }) {
+export default function LegalLayout({ title, image, sections = [], items = [], updated = 'January 2026' }) {
   return (
     <PageWrapper noPad>
       <PageBanner title={title} image={image} crumb={title} />
@@ -14,6 +15,16 @@ export default function LegalLayout({ title, image, sections, updated = 'January
           <p className="mb-7 text-sm sm:mb-10 text-dark/50 dark:text-cream/50">
             Last updated: {updated}
           </p>
+          {items.length > 0 && (
+            <ol className="space-y-3 sm:space-y-4">
+              {items.map((text, i) => (
+                <li key={text} className="flex items-start gap-4 rounded-2xl border border-gold/40 bg-white p-4 shadow-soft dark:bg-white/5 sm:p-5">
+                  <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold-gradient font-bold text-dark">{i + 1}</span>
+                  <p className="pt-1.5 text-[0.95rem] leading-relaxed text-dark/85 dark:text-cream/85 sm:pt-1 sm:text-base">{text}</p>
+                </li>
+              ))}
+            </ol>
+          )}
           <div className="space-y-7 sm:space-y-10">
             {sections.map((s, i) => (
               <div key={i}>
