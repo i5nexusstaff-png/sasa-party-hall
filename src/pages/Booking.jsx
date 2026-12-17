@@ -284,7 +284,7 @@ const steps = [
   ['Choose a date', 'The calendar shows which dates are free in the morning and at night, up to 18 months ahead.'],
   ['Pick your slot', 'Morning, Night or Full Day, each with its price for that date.'],
   ['Check the invoice', 'Add extras if you need them. Hall rent, charges and GST are listed before you send anything.'],
-  ['Send your request', 'No payment is taken online. We call you, and your 30% advance confirms the date.'],
+  ['Send your request', 'No payment is taken online. We call you and confirm the date.'],
 ];
 
 function HowItWorks() {
