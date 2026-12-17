@@ -104,6 +104,16 @@ export const faqGroups = [
         link: { to: '/booking', label: 'Open the calendar' },
       },
       {
+        q: 'Can I change my event date after booking?',
+        a: 'Yes. One free date change is allowed if you ask at least 60 days before the event and the new date is free. Later changes may carry an administrative fee.',
+        link: { to: '/cancellation-policy', label: 'Cancellation policy' },
+      },
+      {
+        q: 'Can I cancel my booking and get a refund?',
+        a: 'You can cancel in writing, but the 30% advance is not refunded. Of any other payments, 50% is refunded if you cancel more than 90 days before the event, 25% if you cancel 30 to 90 days before, and nothing after that.',
+        link: { to: '/cancellation-policy', label: 'Cancellation policy' },
+      },
+      {
         q: 'When can I call or visit?',
         a: `Our team is available every day from 9:00 AM to 9:00 PM. Call or message ${site.phone} before you visit, so that someone can show you around.`,
       },

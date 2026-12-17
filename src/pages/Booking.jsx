@@ -304,7 +304,8 @@ function HowItWorks() {
         <p className="mx-auto mt-7 max-w-3xl text-center text-[0.95rem] leading-relaxed text-dark/80 dark:text-cream/80 sm:text-base">
           The hall seats {capacity.seated} guests. More about capacity, hours and decorators is in the{' '}
           <Link to="/faq" className={textLink}>FAQ</Link>, and the full conditions are in the{' '}
-          <Link to="/terms" className={textLink}>terms</Link>.
+          <Link to="/terms" className={textLink}>terms</Link> and the{' '}
+          <Link to="/cancellation-policy" className={textLink}>cancellation policy</Link>.
         </p>
       </div>
     </section>

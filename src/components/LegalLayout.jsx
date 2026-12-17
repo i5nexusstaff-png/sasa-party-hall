@@ -2,7 +2,7 @@ import PageWrapper from './PageWrapper';
 import PageBanner from './PageBanner';
 
 /**
- * Shared layout for legal pages (Privacy, Terms).
+ * Shared layout for legal pages (Privacy, Terms, Cancellation).
  * Renders a banner and a clean, readable prose section: `sections` with headings,
  * or `items`, a plain numbered list.
  */

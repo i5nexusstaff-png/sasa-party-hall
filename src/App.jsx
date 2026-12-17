@@ -20,6 +20,7 @@ import Booking from './pages/Booking';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import Cancellation from './pages/Cancellation';
 import Faq from './pages/Faq';
 import NotFound from './pages/NotFound';
 
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/faq" element={<Faq />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/cancellation-policy" element={<Cancellation />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </ErrorBoundary>

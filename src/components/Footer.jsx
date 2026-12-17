@@ -112,6 +112,7 @@ export default function Footer() {
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 max-sm:gap-x-3 max-sm:text-[0.8rem]">
             <Link to="/privacy-policy" className="hover:text-gold">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-gold">Terms &amp; Conditions</Link>
+            <Link to="/cancellation-policy" className="hover:text-gold">Cancellation Policy</Link>
           </div>
         </div>
       </div>

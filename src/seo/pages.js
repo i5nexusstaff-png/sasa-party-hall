@@ -75,6 +75,13 @@ export const pages = [
     description: 'Booking conditions at SASA Party Hall, Chennai: guest capacity, the 6-hour booking duration, advance payment, vendors, decoration and care of the hall.',
     updated: '2026-12-17',
   },
+  {
+    path: '/cancellation-policy',
+    crumb: 'Cancellation Policy',
+    title: 'Cancellation Policy | SASA Party Hall',
+    description: 'Cancelling or moving an event at SASA Party Hall, Chennai: the advance, the refund schedule, the free date change and how to reach us.',
+    updated: '2026-12-17',
+  },
 ];
 
 export const notFound = {

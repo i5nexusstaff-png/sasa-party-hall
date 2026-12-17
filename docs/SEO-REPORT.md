@@ -45,7 +45,7 @@ Nobody can promise rankings or AI citations. This makes the facts easy to find a
 
 ## 4. AEO: direct answers
 
-- New page `/faq` with 19 questions. Each answer is complete in its first sentence.
+- New page `/faq` with 21 questions. Each answer is complete in its first sentence.
 - The six most common questions are also on the Home page.
 - "How to Book" in four steps on the booking page.
 - FAQ structured data on `/faq` only. Google now shows FAQ results for very few websites, so treat it as help for understanding, not as a guaranteed display.
@@ -99,7 +99,6 @@ Your listing shows the name "SASA party hall". For local searches this profile m
 - **Event photos.** The birthday photo carries a "Birthday Planner" mark, the naming ceremony shows "The Birthday Tales", the baby shower has a studio mark, and the wedding photo has a faint stock-photo watermark. Replace them with your own in `public/events/`.
 - **Full Day bookings.** The conditions limit every booking to 6 hours, but a Full Day slot is on sale. The FAQ asks customers to confirm timings until you decide.
 - **"SASA Turns One"** on the About photos, while the text says you opened in April 2026.
-- **Refunds.** The cancellation page is gone, as you asked. The terms still say the 30% advance is non-refundable, and nothing explains refunds of other payments. Customers may ask.
 
 **Please confirm** (already stated on the website): security staff, in-house décor team, catering and photography partners, and 9 AM to 9 PM hours.
 
@@ -110,7 +109,7 @@ Your listing shows the name "SASA party hall". For local searches this profile m
 | Check | Result |
 | --- | --- |
 | Pages answer correctly, missing pages give a real 404 | Pass, on a local server with the same rules as `deploy/nginx.conf` |
-| Titles, descriptions, headings, canonicals, structured data links | Pass on all 9 pages |
+| Titles, descriptions, headings, canonicals, structured data links | Pass on all 10 pages |
 | Broken links or missing files | None (15 links, 114 files) |
 | Start-up errors on phone, desktop, dark mode and reduced motion | None |
 | Booking calendar, invoice and form | Work. No real request was sent |
@@ -134,4 +133,3 @@ Your listing shows the name "SASA party hall". For local searches this profile m
 | `src/context/ThemeContext.jsx`, `src/hooks/useMediaQuery.js`, `src/lib/sound.js`, `src/components/decor/Curtain.jsx` | Adjusted to work with pre-built pages |
 | `public/robots.txt`, `public/og.jpg`, WebP photos | New files; the heavier originals were removed and remain in git |
 | `deploy/nginx.conf` | Server settings |
-| Removed: `src/pages/Cancellation.jsx` | Its address now leads to the terms page |

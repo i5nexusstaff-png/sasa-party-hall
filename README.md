@@ -11,7 +11,7 @@ and **Supabase**.
 - Premium gold + dark + glassmorphism design
 - Fully responsive (320px → 1920px)
 - Light / Dark mode toggle
-- Pages: Home, About, Services, Gallery, Booking, Contact, FAQ, Privacy, Terms, 404
+- Pages: Home, About, Services, Gallery, Booking, Contact, FAQ, Privacy, Terms, Cancellation, 404
 - Framer Motion page & scroll animations, parallax CTA, animated counters
 - Filterable gallery with lightbox
 - Booking calendar with morning, night and full-day slots, live availability and prices
