@@ -55,7 +55,16 @@ If `nginx -t` reports an error, nothing has changed on the website yet. Put the 
 - `/test` is kept out of Google, so it does not compete with your current website.
 - After changing the code, repeat steps 1 and 2 only.
 
-## Later: make it the main website
+## Make it the main website
 
-Run `npm run build`, put the contents of `dist` in the main website's folder, and use [nginx.conf](nginx.conf).
-Keep the `/admin/` part of `nginx-test-admin.conf` in it, and remove the `/test` part.
+On the server, in the project folder:
+
+```
+bash deploy/go-live.sh
+```
+
+It builds the website, puts it on `sasapartyhall.com`, and sends `/test` to it. The nginx settings are
+backed up first and put back by themselves if anything fails. The old website's files are not touched.
+
+- **Every later update:** `git pull && bash deploy/go-live.sh`
+- **Back to the old website:** `bash deploy/go-live.sh undo`

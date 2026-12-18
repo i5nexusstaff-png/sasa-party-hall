@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# Puts the new website on https://sasapartyhall.com and sends /test to it.
+# Run it on the server, in the project folder:   bash deploy/go-live.sh
+# The first time it also changes the nginx settings; after that it only updates the website.
+# The old website's files are never touched. To go back:   bash deploy/go-live.sh undo
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+DOMAIN=sasapartyhall.com
+SITE=/var/www/sasa-new
+BACKUPS=/root/sasa-backups
+
+say() { printf '\n%s\n' "$*"; }
+stop() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
+
+[ "$(id -u)" = 0 ] || stop "please sign in as root, or run: sudo bash deploy/go-live.sh"
+for tool in nginx python3 curl; do command -v "$tool" >/dev/null || stop "$tool is not installed here"; done
+
+if [ "${1:-}" = undo ]; then
+  [ -f "$BACKUPS/first/path" ] || stop "there is no backup in $BACKUPS/first"
+  cp "$BACKUPS/first/settings.conf" "$(cat "$BACKUPS/first/path")"
+  nginx -t && systemctl reload nginx || stop "nginx did not accept the old settings"
+  say "The old website is back at https://$DOMAIN"
+  exit 0
+fi
+
+command -v npm >/dev/null || stop "npm is not installed here"
+
+# ---- Build ----
+[ -f .env ] || cp .env.example .env
+say "Building the website..."
+npm ci --include=dev --no-audit --no-fund
+npm run build
+SITE_BASE=/admin/ SITE_OUT=dist-test/admin npm run build:admin
+[ -f dist/index.html ] && [ -f dist/about.html ] && [ -f dist/404.html ] || stop "the website was not built completely; nothing was changed"
+[ -f dist-test/admin/index.html ] || stop "the admin was not built; nothing was changed"
+
+# ---- Copy. Older files stay, so a page someone has open keeps working ----
+mkdir -p "$SITE/main" "$SITE/admin"
+cp -r dist/. "$SITE/main/"
+cp -r dist-test/admin/. "$SITE/admin/"
+chmod -R a+rX "$SITE/main" "$SITE/admin"
+
+# ---- nginx settings, the first time only ----
+nginx -t 2>/dev/null || stop "nginx already reports a problem. Run: nginx -t"
+changed=
+while read -r file; do
+  draft=$(mktemp)
+  cp "$file" "$draft"
+  code=0
+  python3 deploy/nginx_go_live.py "$draft" || code=$?
+  case $code in
+    0) changed=$file; break ;;
+    3) rm -f "$draft" ;;
+    4) rm -f "$draft"; changed=already; break ;;
+    *) rm -f "$draft"; stop "the settings in $file could not be changed; nothing was changed" ;;
+  esac
+done < <(grep -rls "$DOMAIN" /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | xargs -r readlink -f | sort -u)
+[ -n "$changed" ] || stop "no https settings for $DOMAIN were found in /etc/nginx"
+
+live() { curl -fsS -m 15 --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN$1"; }
+
+if [ "$changed" != already ]; then
+  # Outside the nginx folder, or nginx would read it as a second website
+  backup="$BACKUPS/$(date +%Y%m%d-%H%M%S)"
+  mkdir -p "$backup"
+  cp "$changed" "$backup/settings.conf"
+  echo "$changed" > "$backup/path"
+  restore() {
+    cp "$backup/settings.conf" "$changed"
+    nginx -t 2>/dev/null && systemctl reload nginx
+    stop "$1. The old website is back as it was."
+  }
+  cat "$draft" > "$changed"
+  rm -f "$draft"
+  nginx -t || restore "nginx did not accept the new settings"
+  systemctl reload nginx || restore "nginx did not reload"
+  sleep 2
+  for page in / /about /admin/; do
+    live "$page" > /dev/null || restore "$page did not open"
+  done
+  home=$(live /) && [[ $home == *sasa-intro* ]] || restore "the main address did not show the new website"
+  rm -rf "$BACKUPS/first"
+  cp -r "$backup" "$BACKUPS/first"
+fi
+
+say "Done. The new website is at https://$DOMAIN and /test leads to it."

@@ -1,0 +1,3 @@
+# Runs on the Linux server, which needs Unix line endings
+*.sh text eol=lf
+*.py text eol=lf
