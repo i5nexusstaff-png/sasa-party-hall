@@ -7,6 +7,8 @@ and every other rule stay as they are.
     python3 nginx_go_live.py FILE      writes the new settings into FILE
 Exit code 3: FILE has no https server for the domain. 4: already done.
 """
+import glob
+import os
 import re
 import sys
 
@@ -68,6 +70,12 @@ REPLACED = {
     r'~* \.(?:webp|jpe?g|png|svg|ico)$',
 }
 
+# The first words of each note in nginx-test-admin.conf
+NOTES = (
+    '---- New SASA website on trial', 'Paste inside the existing', '"listen 443 ssl", just before',
+    'website keeps answering every other', 'The files are in /var/www/sasa-new', '---- end of trial',
+)
+
 
 def statements(text):
     """Splits settings into (kind, start, end, head): 'line' up to ';' or 'block' with its braces."""
@@ -88,7 +96,7 @@ def statements(text):
                     i += 1
                 elif c == quote:
                     quote = None
-            elif c in '"\'':
+            elif c in '"\'' and (text[i - 1].isspace() or text[i - 1] == '('):
                 quote = c
             elif c == '#' and text[i - 1].isspace():
                 end = text.find('\n', i)
@@ -97,8 +105,8 @@ def statements(text):
             elif c == ';':
                 yield 'line', start, i + 1, ' '.join(text[start:i].split())
                 break
-            # a { right after a word is part of it: ${name} or a pattern such as \d{2}
-            elif c == '{' and (text[i - 1].isspace() or text[i - 1] == ')'):
+            # As nginx reads it: a { opens a block, also right after a word, except in ${name}
+            elif c == '{' and text[i - 1] != '$':
                 end = closing(text, i)
                 yield 'block', start, end, ' '.join(text[start:i].split())
                 i = end - 1
@@ -107,6 +115,34 @@ def statements(text):
         else:
             raise ValueError('the settings end in the middle of a rule')
         i += 1
+
+
+def address(head):
+    """'location =/admin' and 'location = "/admin"' are the same rule: '= /admin'."""
+    sign, path = re.match(r'location\s*(=|~\*|~|\^~)?\s*(.*)$', head).groups()
+    path = path.strip('"\'')
+    return f'{sign} {path}' if sign else path
+
+
+def replaced(kind, head):
+    return kind == 'block' and re.match(r'location\b', head) is not None and address(head) in REPLACED
+
+
+def with_includes(body):
+    """Brings in the rules of an included file that has some of the replaced addresses."""
+    parts, at = [], 0
+    for kind, start, end, head in statements(body):
+        if kind != 'line' or not head.startswith('include '):
+            continue
+        pattern = os.path.join('/etc/nginx', head.split(None, 1)[1].strip('"\''))
+        texts = []
+        for path in sorted(glob.glob(pattern)):
+            with open(path, encoding='utf-8') as f:
+                texts.append(f.read())
+        if any(replaced(k, h) for t in texts for k, _, _, h in statements(t)):
+            parts += [body[at:start], '\n'.join(texts)]
+            at = end
+    return ''.join(parts) + body[at:]
 
 
 def closing(text, opening):
@@ -119,7 +155,7 @@ def closing(text, opening):
                 i += 1
             elif c == quote:
                 quote = None
-        elif c in '"\'':
+        elif c in '"\'' and (text[i - 1].isspace() or text[i - 1] == '('):
             quote = c
         elif c == '#' and text[i - 1].isspace():
             i = text.find('\n', i)
@@ -160,12 +196,13 @@ def go_live(text):
     body = text[where[0]:where[1]]
     if MARK in body:
         return text
+    body = with_includes(body)
 
     keep, at, has = [], 0, set()
     for kind, start, end, head in statements(body):
         name = head.split()[0]
         old = (
-            (kind == 'block' and name == 'location' and head[len('location'):].strip() in REPLACED)
+            replaced(kind, head)
             or (kind == 'line' and name in ('root', 'try_files'))
             or (kind == 'line' and name == 'error_page' and '404' in head.split())
             or (kind == 'block' and name == 'if' and f'www.{DOMAIN}' in head)
@@ -177,8 +214,8 @@ def go_live(text):
             has.add(name)
     keep.append(body[at:])
     rest = ''.join(keep)
-    # The notes around the trial rules, which are gone
-    rest = re.sub(r'[ \t]*# ---- New SASA website on trial.*?# ---- end of trial ----[ \t]*\n?', '', rest, flags=re.S)
+    # The notes around the trial rules, which are gone. Only the notes: other rules may stand between them
+    rest = re.sub(r'^[ \t]*# (' + '|'.join(map(re.escape, NOTES)) + r').*\n?', '', rest, flags=re.M)
     rest = re.sub(r'(\n[ \t]*){3,}', '\n\n    ', rest).rstrip()
 
     new = f'\n\n    {MARK}\n    root {FOLDER}/main;\n'

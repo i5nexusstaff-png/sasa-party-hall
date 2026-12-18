@@ -80,7 +80,11 @@ if [ "$changed" != already ]; then
   }
   cat "$draft" > "$changed"
   rm -f "$draft"
-  nginx -t || restore "nginx did not accept the new settings"
+  if ! nginx -t; then
+    say "The rules in your settings file:"
+    grep -nE '^[[:space:]]*(server|location|include|root|return)' "$backup/settings.conf" || true
+    restore "nginx did not accept the new settings"
+  fi
   systemctl reload nginx || restore "nginx did not reload"
   sleep 2
   for page in / /about /admin/; do
