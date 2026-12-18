@@ -43,8 +43,15 @@ chmod -R a+rX "$SITE/main" "$SITE/admin"
 
 # ---- nginx settings, the first time only ----
 nginx -t 2>/dev/null || stop "nginx already reports a problem. Run: nginx -t"
+# The files nginx itself says it uses, wherever they are. They are often links
+# (sites-enabled -> sites-available), so the real file is the one to change
+settings=$(nginx -T 2>/dev/null | sed -n 's/^# configuration file \(.*\):$/\1/p' | while read -r f; do
+  if grep -qs "$DOMAIN" "$f"; then readlink -f "$f"; fi
+done | sort -u)
+[ -n "$settings" ] || stop "nginx has no settings that mention $DOMAIN"
 changed=
 while read -r file; do
+  say "Looking at $file"
   draft=$(mktemp)
   cp "$file" "$draft"
   code=0
@@ -55,8 +62,8 @@ while read -r file; do
     4) rm -f "$draft"; changed=already; break ;;
     *) rm -f "$draft"; stop "the settings in $file could not be changed; nothing was changed" ;;
   esac
-done < <(grep -rls "$DOMAIN" /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | xargs -r readlink -f | sort -u)
-[ -n "$changed" ] || stop "no https settings for $DOMAIN were found in /etc/nginx"
+done <<< "$settings"
+[ -n "$changed" ] || stop "no https settings for $DOMAIN in: $settings"
 
 live() { curl -fsS -m 15 --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN$1"; }
 

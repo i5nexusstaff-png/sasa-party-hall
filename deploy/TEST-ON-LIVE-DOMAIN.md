@@ -24,7 +24,7 @@ scp -r dist-test/test dist-test/admin root@sasapartyhall.com:/var/www/sasa-new/
 Sign in with `ssh root@sasapartyhall.com` and find the website's settings file:
 
 ```
-grep -rl sasapartyhall.com /etc/nginx/sites-enabled /etc/nginx/conf.d
+grep -Rl sasapartyhall.com /etc/nginx/sites-enabled /etc/nginx/conf.d
 ```
 
 Keep a copy outside that folder, then open the file (replace FILE with the name from above):
