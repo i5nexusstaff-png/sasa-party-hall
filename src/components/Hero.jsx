@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useMotionValue, useTransform } from 'framer-motion';
 import { FaCalendarAlt, FaChevronLeft, FaChevronRight, FaPlay } from 'react-icons/fa';
+import GoldDust from './GoldDust';
 import RevealText from './RevealText';
 import SlideMedia from './hero/SlideMedia';
 import SoundButton from './SoundButton';
 import { AdButton } from './Ads';
 import { blurred, isVideo, still, video } from '../lib/media';
 import { site } from '../data/siteData';
+import { useIntroOver } from '../lib/intro';
 import { luxe } from '../utils/motion';
 
 const welcome = { id: 'welcome', welcome: true, img: '/home.webp', phone: '/home-phone.webp', alt: 'Banquet hall with rows of white chairs on both sides of the aisle at SASA Party Hall, Valasaravakkam, Chennai' };
@@ -26,9 +28,15 @@ const rise = (delay, start = true) => ({
   animate: start ? { opacity: 1, y: 0, transition: { delay, duration: 1.2, ease: luxe } } : low,
 });
 
-function Welcome({ start }) {
+/** `start` is false while the opening is still in front; `tilt` follows the mouse. */
+function Welcome({ start, tilt }) {
   return (
-    <div className="relative isolate mx-auto w-full text-center">
+    <motion.div
+      initial={{ opacity: 0, y: 60, scale: 0.94 }}
+      animate={start ? { opacity: 1, y: 0, scale: 1, transition: { duration: 1.4, ease: luxe } } : undefined}
+      style={{ ...tilt, transformPerspective: 1200 }}
+      className="glass-dark relative mx-auto w-full max-w-[62rem] rounded-3xl px-4 py-7 text-center sm:px-10 sm:py-10 lg:px-14 lg:py-12"
+    >
       <motion.h1
         initial="hidden"
         animate={start ? 'show' : 'hidden'}
@@ -43,7 +51,7 @@ function Welcome({ start }) {
         </motion.span>{' '}
         <span className="block"><RevealText text="Celebrate Life's" delay={0.1} /></span>
         <motion.span {...rise(0.35, start)} className="relative inline-block pb-2 [text-shadow:none]">
-          <span className="text-gradient">Beautiful Moments</span>
+          <span className="text-shine">Beautiful Moments</span>
         </motion.span>
       </motion.h1>
       <motion.p
@@ -54,12 +62,12 @@ function Welcome({ start }) {
         functions, with 3,800 sq. ft. of banquet hall, open balcony and dining space.
       </motion.p>
       <motion.div {...rise(0.75, start)} className="mt-7 flex items-center justify-center gap-3 [@media(max-height:700px)]:max-sm:mt-5 sm:gap-4 lg:mt-10">
-        <Link to="/booking" className="btn-primary max-sm:flex-1 max-sm:px-3"><FaCalendarAlt /> Book Now</Link>
-        <Link to="/gallery" className="btn-outline max-sm:flex-1 max-sm:px-3 text-cream border-cream hover:bg-cream hover:text-dark">
+        <Link to="/booking" className="btn-primary max-sm:flex-1 max-sm:whitespace-nowrap max-sm:px-2 max-sm:text-[0.8rem] max-sm:tracking-[0.06em]"><FaCalendarAlt /> Book Now</Link>
+        <Link to="/gallery" className="btn-outline max-sm:flex-1 max-sm:whitespace-nowrap max-sm:px-2 max-sm:text-[0.8rem] max-sm:tracking-[0.06em] text-cream border-cream hover:bg-cream hover:text-dark">
           <FaPlay size={12} /> Explore Hall
         </Link>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -87,11 +95,12 @@ function AdText({ slide }) {
 }
 
 const control =
-  'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-gold/70 bg-dark/50 text-gold-light transition-colors ' +
+  'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/30 bg-dark/40 text-gold-light backdrop-blur-md transition-colors ' +
   'duration-300 hover:bg-gold hover:text-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light';
 
 /**
- * Full-screen first view: the welcome text first, and after it the admin's slides follow one another. Photos stay 7 seconds (index.css);
+ * Full-screen first view. Photo and glass move against each other with the mouse, for depth.
+ * The welcome text comes first, and after it the admin's slides follow one another. Photos stay 7 seconds (index.css);
  * videos play to their end, with sound until the visitor starts scrolling down.
  */
 export default function Hero({ ads }) {
@@ -99,17 +108,29 @@ export default function Hero({ ads }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const mediaY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
   const textOpacity = useTransform(scrollYProgress, [0.15, 0.8], [1, 0]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
   const slides = [welcome, ...ads.map(fromAd)];
-  const open = true;
+  const open = useIntroOver();
   const [{ at, dir }, setPlace] = useState({ at: 0, dir: 1 });
   const index = at % slides.length; // the list can change once the ads have loaded
   const slide = slides[index];
   const next = slides[(index + 1) % slides.length];
 
   const calm = useReducedMotion();
+  // Where the mouse is, from -1 to 1 each way
+  const mouseX = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
+  const mouseY = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
+  const tilt = { rotateY: useTransform(mouseX, [-1, 1], [-5, 5]), rotateX: useTransform(mouseY, [-1, 1], [4, -4]) };
+  const deepX = useTransform(mouseX, [-1, 1], ['1.6%', '-1.6%']);
+  const deepY = useTransform(mouseY, [-1, 1], ['1.6%', '-1.6%']);
+  const look = (e) => {
+    if (e.pointerType !== 'mouse' || calm) return;
+    mouseX.set((e.clientX / window.innerWidth) * 2 - 1);
+    mouseY.set((e.clientY / window.innerHeight) * 2 - 1);
+  };
   const inView = useInView(ref, { amount: 0.3 });
-  const running = !calm && inView && slides.length > 1;
+  const running = open && !calm && inView && slides.length > 1;
 
   const [atTop, setAtTop] = useState(true);
   useMotionValueEvent(scrollYProgress, 'change', (p) => setAtTop(p < 0.15));
@@ -130,11 +151,13 @@ export default function Hero({ ads }) {
   return (
     <section
       ref={ref}
+      onPointerMove={look}
       aria-roledescription="carousel"
       aria-label="SASA Party Hall highlights"
       className="relative flex min-h-[100svh] overflow-hidden bg-dark pb-[calc(var(--bar)+6rem)] pt-40 lg:pb-28 lg:pt-44"
     >
       <motion.div style={{ y: mediaY }} className="absolute inset-0">
+        <motion.div style={{ x: deepX, y: deepY, scale: 1.05 }} className="absolute inset-0">
         <AnimatePresence initial={false} custom={dir}>
           <SlideMedia
             key={slide.id}
@@ -147,10 +170,12 @@ export default function Hero({ ads }) {
             onFail={() => setFailedVideo(slide.id)}
           />
         </AnimatePresence>
+        </motion.div>
       </motion.div>
+      <GoldDust count={70} />
 
       <motion.div
-        style={{ opacity: textOpacity }}
+        style={{ opacity: textOpacity, y: textY }}
         // Swipe on phones
         onPanEnd={(_, { offset }) => {
           if (open && count > 1 && Math.abs(offset.x) > 60 && Math.abs(offset.x) > Math.abs(offset.y) * 1.5) (offset.x < 0 ? forward : back)();
@@ -166,7 +191,7 @@ export default function Hero({ ads }) {
             exit={{ opacity: 0, y: -20, transition: { duration: 0.3 } }}
             className={`flex w-full ${slide.welcome ? 'items-end lg:items-center' : ''}`}
           >
-            {slide.welcome ? <Welcome start={open} /> : (
+            {slide.welcome ? <Welcome start={open} tilt={tilt} /> : (
               <>
                 {/* The page keeps its main heading while an ad is showing */}
                 <h1 className="sr-only">{site.name}, party hall in {site.area}, {site.city}</h1>

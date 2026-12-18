@@ -26,9 +26,9 @@ export default function SlotPicker({ info, timings, value, onChange }) {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: i * 0.08, ease: luxe }}
-            className={`flex w-full items-center gap-3 rounded-lg sm:gap-4 border-2 p-4 text-left transition-colors duration-300
+            className={`flex w-full items-center gap-3 rounded-2xl sm:gap-4 border p-4 text-left transition-colors duration-300
               focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-light
-              ${on ? 'border-gold bg-gold-gradient text-dark' : 'border-gold/40 bg-white/5 text-cream'}
+              ${on ? 'border-gold bg-gold-gradient text-dark' : 'glass text-cream'}
               ${free ? (on ? '' : 'hover:border-gold hover:bg-white/10') : 'cursor-not-allowed border-dashed !border-cream/30'}`}
           >
             <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full text-lg

@@ -23,8 +23,7 @@ export default function ContactCard({ icon: Icon, label, value, href }) {
 
   return (
     <motion.div variants={fadeUp}
-      className="group sm:rounded-lg sm:bg-white sm:dark:bg-dark-soft sm:p-7 sm:text-center sm:shadow-soft
-                 sm:border sm:border-gold/25 sm:hover:border-gold transition-all">
+      className="group card-lift sm:glass-light sm:rounded-2xl sm:p-7 sm:text-center">
       {href ? (
         <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
            className={row}>

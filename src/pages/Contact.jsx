@@ -30,7 +30,7 @@ export default function Contact() {
       />
 
       {/* Contact cards */}
-      <section className="section bg-cream dark:bg-dark">
+      <section className="section glow bg-cream dark:bg-dark">
         <div className="container-x">
           <SectionTitle eyebrow="Get in Touch" title="How to Reach Us" />
           <motion.div
@@ -46,7 +46,7 @@ export default function Contact() {
       </section>
 
       {/* Map */}
-      <section className="section bg-cream dark:bg-dark">
+      <section className="section glow bg-cream dark:bg-dark">
         <div className="container-x">
           <SectionTitle
             eyebrow="Find Us"

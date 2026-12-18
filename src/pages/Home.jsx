@@ -8,7 +8,9 @@ import SectionTitle from '../components/SectionTitle';
 import FaqList from '../components/FaqList';
 import FeatureCard from '../components/FeatureCard';
 import RevealImage from '../components/RevealImage';
-import SpacesShowcase from '../components/SpacesShowcase';
+import HallWalk from '../components/HallWalk';
+import Marquee from '../components/Marquee';
+import ScrubText from '../components/ScrubText';
 import MapSection from '../components/MapSection';
 import CTASection from '../components/CTASection';
 import { HomeAds, PopupAd } from '../components/Ads';
@@ -37,11 +39,11 @@ export default function Home() {
       <PopupAd ad={ads.find((a) => a.placement === 'popup')} />
 
       {/* ===== About Preview ===== */}
-      <section className="section bg-cream dark:bg-dark">
+      <section className="section glow bg-cream dark:bg-dark">
         <div className="container-x grid items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-[5vw]">
           <div className="relative">
             <RevealImage src="/about.jpg" alt="Decorated reception stage with a white and gold sofa, a flower arch and a red carpet at SASA Party Hall" className="aspect-[16/10] w-full" />
-            <div className="absolute right-8 top-full -mt-6 hidden rounded-md border border-gold/40 bg-maroon-deep px-7 py-4 text-cream shadow-soft lg:block">
+            <div className="glass-dark absolute bottom-5 right-5 hidden rounded-xl px-7 py-4 text-cream lg:block">
               <p className="font-heading text-3xl font-semibold text-gold-light">2026</p>
               <p className="text-xs uppercase tracking-[0.2em] text-cream/80">Newly Opened</p>
             </div>
@@ -52,13 +54,11 @@ export default function Home() {
             <h2 className="mt-3 text-[1.65rem]/[2.1rem] sm:text-4xl lg:text-5xl font-bold text-dark dark:text-cream">
               Where Every Celebration Becomes a <span className="text-gradient-brand">Royal Affair</span>
             </h2>
-            <p className="mt-4 max-w-3xl max-sm:text-[0.95rem] text-dark/75 sm:mt-5 dark:text-cream/75 leading-relaxed">
-              {venueDescription}
-            </p>
+            <ScrubText text={venueDescription} className="mt-4 max-w-3xl text-dark sm:mt-5 sm:text-lg dark:text-cream leading-relaxed" />
             {/* Area specifications */}
             <div className="panel-list mt-6 sm:mt-7 sm:grid sm:grid-cols-3 sm:gap-3">
               {venueSpecs.map((s) => (
-                <div key={s.label} className="flex flex-row-reverse items-center justify-between gap-3 px-4 py-3 sm:block sm:rounded-lg sm:border sm:border-gold/50 sm:bg-white/60 sm:dark:bg-white/5 sm:p-4 sm:text-center">
+                <div key={s.label} className="flex flex-row-reverse items-center justify-between gap-3 px-4 py-3 sm:block sm:glass-light sm:rounded-xl sm:p-4 sm:text-center">
                   <p className="whitespace-nowrap font-heading text-base font-bold text-maroon sm:text-lg dark:text-gold sm:whitespace-normal">{s.value}</p>
                   <p className="text-sm text-dark/75 dark:text-cream/75 sm:mt-1 sm:text-xs">{s.label}</p>
                 </div>
@@ -71,10 +71,10 @@ export default function Home() {
         </div>
       </section>
 
-      <SpacesShowcase />
+      <HallWalk />
 
       {/* ===== Hall Highlights / Features ===== */}
-      <section className="section bg-white dark:bg-dark-soft">
+      <section className="section glow bg-white dark:bg-dark-soft">
         <div className="container-x">
           <SectionTitle
             eyebrow="Hall Highlights"
@@ -95,8 +95,10 @@ export default function Home() {
         </div>
       </section>
 
+      <Marquee />
+
       {/* ===== Events We Host ===== */}
-      <section className="section bg-cream dark:bg-dark">
+      <section className="section glow bg-cream dark:bg-dark">
         <div className="container-x">
           <SectionTitle
             eyebrow="Occasions"
@@ -108,16 +110,17 @@ export default function Home() {
               <motion.li
                 key={ev.title}
                 variants={zoomIn}
-                className="group relative w-[66vw] overflow-hidden rounded-lg sm:w-auto"
+                className="group relative w-[66vw] overflow-hidden rounded-xl sm:w-auto"
               >
                 <img
                   src={ev.img}
                   alt={ev.alt}
                   loading="lazy"
-                  className="aspect-[5/8] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
+                  className="aspect-[5/8] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/30 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-3 pb-5 text-center sm:p-5 md:max-lg:px-1.5 md:max-lg:pb-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-dark/10 to-transparent" />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-1 scale-105 rounded-lg border border-gold/80 opacity-0 transition duration-700 group-hover:scale-100 group-hover:opacity-100" />
+                <div className="glass-dark absolute inset-x-2.5 bottom-2.5 rounded-lg px-2 py-3 text-center">
                   <h3 className="font-heading text-xl font-semibold text-white md:max-lg:text-base md:max-lg:leading-tight">{ev.title}</h3>
                   <p className="mt-1 overflow-hidden text-sm text-cream/85 sm:max-h-0 sm:opacity-0
                                 transition-all duration-500 sm:group-hover:max-h-24 sm:group-hover:opacity-100">
@@ -136,7 +139,7 @@ export default function Home() {
       <Testimonials />
 
       {/* ===== Questions ===== */}
-      <section className="section bg-white dark:bg-dark-soft">
+      <section className="section glow bg-white dark:bg-dark-soft">
         <div className="container-x">
           <SectionTitle
             eyebrow="Good to Know"
@@ -153,7 +156,7 @@ export default function Home() {
       </section>
 
       {/* ===== Map Preview ===== */}
-      <section className="section bg-cream dark:bg-dark">
+      <section className="section glow bg-cream dark:bg-dark">
         <div className="container-x">
           <SectionTitle
             eyebrow="Find Us"

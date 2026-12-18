@@ -75,3 +75,12 @@ export const spaces = [
   { title: 'Celebrations', text: 'Dance, music and an LED wall.', image: pick('events.jpeg') },
   { title: 'Grand Entrance', text: 'A red-carpet welcome for every guest.', image: pick('exterior6.jpeg') },
 ];
+
+// The walk through the hall on Home, room by room (components/HallWalk.jsx)
+const walkPhotos = {
+  'Banquet Hall': '/venue/hall.webp',
+  'The Stage': '/gallery/interior4.jpg',
+  'Dining Hall': '/gallery/dining.jpeg',
+  Celebrations: '/gallery/events.jpeg',
+};
+export const walk = Object.entries(walkPhotos).map(([title, img]) => ({ ...spaces.find((s) => s.title === title), img }));

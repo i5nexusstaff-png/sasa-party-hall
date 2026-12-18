@@ -77,7 +77,7 @@ export default function SpacesShowcase() {
 
               {/* Open: name and detail */}
               <span
-                className={`absolute bottom-0 left-0 w-max max-w-[85vw] p-5 transition-all duration-700 lg:p-10 lg:pb-24
+                className={`glass-dark absolute bottom-3 left-3 w-max max-w-[80vw] rounded-xl px-5 py-4 transition-all duration-700 lg:bottom-6 lg:left-6 lg:px-7 lg:py-5
                   ${open ? 'translate-y-0 opacity-100 delay-300' : 'translate-y-8 opacity-0'}`}
               >
                 <span className="block font-heading text-2xl font-bold text-white lg:text-4xl">{s.title}</span>

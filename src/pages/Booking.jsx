@@ -137,10 +137,11 @@ function BookingTool() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, delay: 0.2, ease: luxe }}
               aria-busy={status === 'loading'}
-              className="rounded-lg border-2 border-gold bg-white p-4 shadow-2xl dark:bg-dark-soft sm:p-7"
+              // Glass on maroon: the calendar always wears its dark colours here
+              className="dark glass rounded-3xl p-4 text-cream sm:p-7"
             >
               {offer && (
-                <p className="mb-5 flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-center font-semibold text-gold-light">
+                <p className="mb-5 flex items-center justify-center gap-2 rounded-xl border border-gold/40 bg-maroon/70 px-4 py-2.5 text-center font-semibold text-gold-light">
                   <FaTag aria-hidden="true" size={14} /> {offer}% off on {offered.length === ahead.length ? 'every date' : 'selected dates'} this month
                 </p>
               )}
@@ -213,7 +214,7 @@ function BookingTool() {
                     {billing && <p className="mt-3 text-center text-sm text-cream/85">Next, you see the full invoice with all charges{billing.gst > 0 && ' and GST'}.</p>}
                   </motion.div>
                 ) : (
-                  <motion.div key="none" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+                  <motion.div key="none" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="glass rounded-3xl p-6 sm:p-8">
                     <h2 className="text-2xl font-bold text-white sm:text-3xl">Morning, Night or Full Day</h2>
                     <p className="mt-4 max-w-md leading-relaxed text-cream/85">
                       Tap a date to see which slots are free. Choosing one takes a minute and no payment is needed now.
@@ -231,7 +232,7 @@ function BookingTool() {
 
       <div ref={details} className="scroll-mt-16">
         {open && slot && (
-          <section className="bg-cream py-14 dark:bg-dark lg:py-20">
+          <section className="glow bg-cream py-14 dark:bg-dark lg:py-20">
             <div className={`container-x ${bill ? 'grid max-w-[88rem] items-start gap-8 xl:grid-cols-2' : ''}`}>
               {bill && (
                 <Invoice date={date} slot={slot} bill={bill} items={billing?.items ?? NONE} extras={extras} onExtras={setExtras} locked={Boolean(sent)} />
@@ -265,7 +266,7 @@ function BookingShell() {
       <div className={BACKDROP} />
       <div className="container-x relative">
         <Heading />
-        <div className="mx-auto min-h-[34rem] max-w-[88rem] rounded-lg border-2 border-gold bg-white p-7 text-center text-dark/80 dark:bg-dark-soft dark:text-cream/80">
+        <div className="mx-auto glass min-h-[34rem] max-w-[88rem] rounded-3xl p-7 text-center text-cream/85">
           <p>Loading the calendar of free dates…</p>
           <noscript>Please call or WhatsApp {site.phone} to ask about a date.</noscript>
         </div>
@@ -283,12 +284,12 @@ const steps = [
 
 function HowItWorks() {
   return (
-    <section className="section bg-white dark:bg-dark-soft">
+    <section className="section glow bg-white dark:bg-dark-soft">
       <div className="container-x">
         <SectionTitle eyebrow="Simple Booking" title="How to Book SASA Party Hall" subtitle="Four steps, about a minute, and no payment online." />
         <ol className="mx-auto grid max-w-[88rem] gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
           {steps.map(([title, text], i) => (
-            <li key={title} className="rounded-lg border border-gold/40 bg-cream p-5 dark:bg-white/5 sm:p-7">
+            <li key={title} className="glass-light card-lift rounded-2xl p-5 sm:p-7">
               <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-gold-gradient font-bold text-dark">{i + 1}</span>
               <h3 className="mt-4 text-lg font-bold text-dark dark:text-cream">{title}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-dark/75 dark:text-cream/75">{text}</p>

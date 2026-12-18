@@ -10,7 +10,7 @@ export default function LegalLayout({ title, image, sections = [], items = [], u
   return (
     <PageWrapper noPad>
       <PageBanner title={title} image={image} crumb={title} />
-      <section className="section bg-cream dark:bg-dark">
+      <section className="section glow bg-cream dark:bg-dark">
         <div className="container-x max-w-4xl">
           <p className="mb-7 text-sm sm:mb-10 text-dark/50 dark:text-cream/50">
             Last updated: {updated}
@@ -18,7 +18,7 @@ export default function LegalLayout({ title, image, sections = [], items = [], u
           {items.length > 0 && (
             <ol className="space-y-3 sm:space-y-4">
               {items.map((text, i) => (
-                <li key={text} className="flex items-start gap-4 rounded-lg border border-gold/40 bg-white p-4 shadow-soft dark:bg-white/5 sm:p-5">
+                <li key={text} className="flex items-start gap-4 glass-light rounded-2xl p-4 sm:p-5">
                   <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold-gradient font-bold text-dark">{i + 1}</span>
                   <p className="pt-1.5 text-[0.95rem] leading-relaxed text-dark/85 dark:text-cream/85 sm:pt-1 sm:text-base">{text}</p>
                 </li>

@@ -9,12 +9,13 @@
     /* Everything is sized in rem, so the whole design grows with large screens:
        16px up to ~1440 wide, 18px at 1920, ~21px at 2560, capped for 4K. */
     font-size: clamp(16px, 10px + 0.42vw, 26px);
-    /* Prevent transient horizontal scroll from fade-left/right entrance animations */
-    overflow-x: hidden;
+    /* Prevent transient horizontal scroll from fade-left/right entrance animations.
+       `clip`, not `hidden`: hidden would stop sticky parts (the walk through the hall) from sticking */
+    overflow-x: clip;
   }
   body {
     @apply font-body bg-cream text-dark antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .dark body {
     @apply bg-dark text-cream;
@@ -53,7 +54,7 @@
 
     /* Phones: cards become rows of one gold-edged panel */
     .panel-list {
-      @apply divide-y divide-gold/30 overflow-hidden rounded-2xl border border-gold/60 bg-white shadow-soft dark:bg-white/5;
+      @apply glass-light divide-y divide-gold/30 overflow-hidden rounded-2xl;
     }
   }
 
@@ -67,19 +68,73 @@
     @apply btn bg-gold text-dark hover:bg-gold-light;
   }
   .btn-outline {
-    @apply btn border border-gold/80 text-gold hover:bg-gold hover:text-dark;
+    @apply btn border border-gold/80 bg-white/10 text-gold backdrop-blur-sm hover:bg-gold hover:text-dark;
   }
   .btn-dark {
     @apply btn bg-dark text-cream hover:bg-dark-soft;
   }
 
-  /* Glassmorphism card */
+  /* ----- Frosted glass -----
+     .glass        on maroon and dark sections
+     .glass-dark   over photos: smoked, so white words stay readable
+     .glass-light  on light sections (with .glow behind it); turns into .glass in dark mode */
   .glass {
-    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-glass;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(16px) saturate(105%);
+    backdrop-filter: blur(16px) saturate(105%);
+  }
+  .glass-dark {
+    background: linear-gradient(135deg, rgba(38, 8, 13, 0.58), rgba(38, 8, 13, 0.42));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
   }
   .glass-light {
-    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-soft;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42));
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 0 1px rgba(154, 95, 20, 0.1), 0 20px 40px -24px rgba(74, 7, 16, 0.3);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
   }
+  .dark .glass-light {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  /* Soft gold and maroon lights behind a section: glass needs something to frost */
+  .glow {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .glow::before, .glow::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: clamp(20rem, 46vw, 52rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .glow::before {
+    top: 12%;
+    left: -10%;
+    background: radial-gradient(closest-side, rgba(224, 165, 68, 0.42), rgba(224, 165, 68, 0.2) 55%, transparent);
+  }
+  .glow::after {
+    bottom: 2%;
+    right: -8%;
+    background: radial-gradient(closest-side, rgba(163, 28, 41, 0.26), rgba(163, 28, 41, 0.12) 55%, transparent);
+  }
+  .glow:nth-of-type(even)::before { left: auto; right: -10%; }
+  .glow:nth-of-type(even)::after { right: auto; left: -8%; }
+  .dark .glow::before { opacity: 0.5; }
+  .dark .glow::after { background: radial-gradient(closest-side, rgba(163, 28, 41, 0.55), rgba(163, 28, 41, 0.25) 55%, transparent); }
 
   /* Gold accent text — for maroon/dark backgrounds */
   .text-gradient {
@@ -113,6 +168,9 @@
 .page-enter {
   animation: pageFade 0.25s ease-out;
 }
+
+/* Answers ease in when a question is opened */
+details[open] > summary + div { animation: pageFade 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 
 /* ===== Custom scrollbar ===== */
 ::-webkit-scrollbar {
@@ -150,6 +208,178 @@
   to { transform: scale(1.14) translateY(-1.5%); }
 }
 
+/* Gold words with a soft light passing over them now and then */
+.text-shine {
+  color: transparent;
+  background: linear-gradient(105deg, #e8b65c 42%, #fff3cf 50%, #e8b65c 58%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: text-shine 8s ease-in-out 1.6s infinite;
+}
+@keyframes text-shine {
+  0% { background-position: 100% 0; }
+  35%, 100% { background-position: 0 0; }
+}
+
+/* Warm light drifting behind the closing section */
+.drift-light {
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(closest-side, rgba(232, 182, 92, 0.2), transparent 70%);
+  pointer-events: none;
+  animation: drift-light 18s ease-in-out infinite alternate;
+}
+@keyframes drift-light {
+  from { transform: translate(-22%, -8%); }
+  to { transform: translate(22%, 8%); }
+}
+
+/* Rings spreading from the WhatsApp button */
+.pulse-ring { position: relative; }
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  pointer-events: none;
+  animation: pulse-ring 3.5s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  55%, 100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Cards rise a little and a gold line draws along the top edge.
+   `translate` is separate from `transform`, which Framer Motion controls. */
+@media (hover: hover) and (min-width: 640px) {
+  .card-lift {
+    position: relative;
+    overflow: hidden;
+    transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1), rotate 0.35s ease-out, box-shadow 0.5s, border-color 0.4s;
+  }
+  /* Depth for the lean, and a light under the pointer (utils/pointerMotion.js) */
+  :has(> .card-lift) { perspective: 1000px; }
+  .card-lift::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), rgba(232, 182, 92, 0.3), transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+  }
+  .card-lift:hover::after { opacity: 1; }
+  .card-lift::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: #e0a544;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-lift:hover { translate: 0 -6px; box-shadow: 0 18px 40px -18px rgba(74, 7, 16, 0.35); }
+  .card-lift:hover::before { transform: scaleX(1); }
+
+  /* Buttons: one pass of light, and the icon leans forward */
+  .btn::after, .btn-primary::after, .btn-outline::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transform: translateX(-120%) skewX(-18deg);
+    pointer-events: none;
+  }
+  :is(.btn, .btn-primary, .btn-outline):not(:disabled):hover::after {
+    transform: translateX(300%) skewX(-18deg);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :is(.btn, .btn-primary, .btn-outline) > svg { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  :is(.btn, .btn-primary, .btn-outline):not(:disabled):hover > svg { transform: translateX(3px); }
+}
+
+/* Buttons are drawn towards the pointer (utils/pointerMotion.js) */
+:is(.btn, .btn-primary, .btn-outline) {
+  transition-property: color, background-color, border-color, translate;
+}
+
+/* The gold ring that trails the mouse */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 95;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cursor-ring.on { opacity: 1; }
+.cursor-ring > span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid #e0a544;
+  border-radius: 50%;
+  translate: -50% -50%;
+  font: 600 0.8rem Jost, sans-serif;
+  letter-spacing: 0.08em;
+  color: transparent;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), height 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s, color 0.2s;
+}
+.cursor-ring.over > span { width: 54px; height: 54px; background: rgba(224, 165, 68, 0.16); }
+.cursor-ring.word > span { width: 78px; height: 78px; background: rgba(224, 165, 68, 0.92); color: #26080d; }
+
+/* Large letters drawn as an outline */
+.text-outline {
+  color: #faf7f2; /* the background: covers the lines where parts of a letter overlap */
+  -webkit-text-stroke: 3px #a8501a;
+  paint-order: stroke fill;
+}
+.dark .text-outline { color: #26080d; -webkit-text-stroke-color: #e0a544; }
+
+/* ===== The opening (Intro.jsx) ===== */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(circle, #6d0c16, #3a060c 55%, #1c0509);
+  animation: intro-away 0.5s 7s forwards; /* if the script never takes over */
+}
+.no-intro .intro { display: none; }
+@keyframes intro-away { to { opacity: 0; visibility: hidden; } }
+
+/* ===== Between pages (PageTransition.jsx) ===== */
+.page-lift {
+  position: fixed;
+  inset: 0 0 -18vh;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding-bottom: 18vh;
+  background: radial-gradient(circle, #7b0d17, #4a0710 60%, #26080d);
+  border-bottom: 3px solid #e0a544;
+  border-radius: 0 0 50% 50% / 0 0 16vh 16vh;
+  pointer-events: none;
+  animation: page-lift 1.05s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.page-lift > img { animation: page-lift-logo 0.75s ease-in forwards; }
+@keyframes page-lift {
+  0%, 22% { transform: none; }
+  100% { transform: translateY(-101%); visibility: hidden; }
+}
+@keyframes page-lift-logo {
+  0% { opacity: 0; transform: scale(0.94); }
+  35% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(40px); }
+}
+
 /* ===== Gallery ===== */
 
 /* Rows that span the screen; the photo under the pointer opens up */
@@ -180,8 +410,21 @@
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* Solid panels where glass is switched off by the visitor or not supported */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-dark { background: #4a0710; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :is(.glass-light, .sm\:glass-light) { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .dark :is(.glass-light, .sm\:glass-light) { background: #360d14; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-dark { background: rgba(74, 7, 16, 0.9); }
+  :is(.glass-light, .sm\:glass-light) { background: rgba(255, 255, 255, 0.92); }
+  .dark :is(.glass-light, .sm\:glass-light) { background: #360d14; }
+}
+
 /* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
+  .intro, .page-lift { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation: none !important;

@@ -10,9 +10,9 @@ export default function FeatureCard({ icon: Icon, title, desc }) {
       variants={fadeUp}
       className="group"
     >
-      <div className="h-full max-sm:flex max-sm:items-center max-sm:gap-5 p-4 transition-colors duration-300 sm:rounded-lg sm:border sm:border-dark/10 sm:bg-cream sm:p-7 sm:text-left sm:hover:border-gold/70 sm:dark:border-white/10 sm:dark:bg-white/5 lg:p-9">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/60 text-xl text-maroon
-                        dark:text-gold sm:mb-6 sm:h-14 sm:w-14">
+      <div className="card-lift h-full max-sm:flex max-sm:items-center max-sm:gap-5 p-4 sm:glass-light sm:rounded-2xl sm:p-7 sm:text-left lg:p-9">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/60 text-xl text-maroon transition-colors duration-500
+                        group-hover:border-maroon group-hover:bg-maroon group-hover:text-gold-light dark:text-gold sm:mb-6 sm:h-14 sm:w-14">
           <Icon />
         </div>
         <div className="min-w-0">

@@ -9,9 +9,9 @@ export default function FaqList({ items, as: Heading = 'h3' }) {
   return (
     <div className="space-y-3">
       {items.map((f) => (
-        <details key={f.q} className="group rounded-lg border border-gold/50 bg-white shadow-soft transition-colors open:border-gold dark:bg-white/5">
+        <details key={f.q} className="glass-light group rounded-2xl">
           <summary
-            className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-5 py-4 text-dark focus:outline-none
+            className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-dark focus:outline-none
                        focus-visible:ring-2 focus-visible:ring-gold dark:text-cream sm:px-6 [&::-webkit-details-marker]:hidden"
           >
             <Heading className="font-body text-base font-semibold leading-snug sm:text-lg">{f.q}</Heading>

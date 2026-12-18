@@ -13,7 +13,7 @@ export default function Invoice({ date, slot, bill, items, extras, onExtras, loc
   return (
     <div className="space-y-6 text-dark dark:text-cream">
       {!locked && choices.length > 0 && (
-        <fieldset className="rounded-lg border border-gold/40 bg-white p-6 shadow-soft dark:bg-white/5 sm:p-8">
+        <fieldset className="glass-light rounded-3xl p-6 sm:p-8">
           <legend className="sr-only">Extras</legend>
           <h2 className="text-2xl font-bold">Add Extras</h2>
           <p className="mt-1 text-dark/75 dark:text-cream/75">Only if you need them.</p>

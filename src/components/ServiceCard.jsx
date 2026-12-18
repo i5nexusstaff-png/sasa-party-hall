@@ -5,7 +5,7 @@ import { zoomIn } from '../utils/motion';
 export default function ServiceCard({ icon: Icon, title, desc }) {
   return (
     <motion.div variants={zoomIn} className="group">
-      <div className="h-full max-sm:flex max-sm:items-center max-sm:gap-4 p-4 transition-colors duration-300 sm:rounded-lg sm:border sm:border-dark/10 sm:bg-white sm:p-7 sm:hover:border-gold/70 sm:dark:border-white/10 sm:dark:bg-dark-soft lg:p-8">
+      <div className="card-lift h-full max-sm:flex max-sm:items-center max-sm:gap-4 p-4 sm:glass-light sm:rounded-2xl sm:p-7 lg:p-8">
         <div
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-maroon/10 text-xl sm:mb-5 sm:h-14 sm:w-14 sm:text-2xl text-maroon
                      transition-colors duration-500 group-hover:bg-maroon group-hover:text-gold-light

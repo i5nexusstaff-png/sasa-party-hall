@@ -17,8 +17,8 @@ const links = [
 ];
 
 /**
- * Sticky navbar — a maroon beam (the logo's own background on Instagram) with a
- * gold edge; the thoranam hangs from it. Slimmer once scrolled.
+ * Sticky navbar — maroon glass with a thin gold edge, denser once scrolled so the
+ * links stay readable over light sections. Slimmer once scrolled.
  * Includes logo, desktop links, theme toggle, Book-Now CTA and mobile menu.
  */
 export default function Navbar() {
@@ -36,8 +36,10 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300
-        border-b-2 border-gold/70 bg-maroon-deep ${scrolled ? 'py-2.5 shadow-lg' : 'py-[1.1875rem]'}`}
+        border-b border-gold/40 ${scrolled ? 'py-2.5 shadow-lg' : 'py-[1.1875rem]'}`}
     >
+      {/* The glass is its own layer: on the header itself it would trap the fixed phone menu inside */}
+      <div aria-hidden="true" className={`absolute inset-0 -z-10 backdrop-blur-lg backdrop-saturate-150 transition-colors duration-500 ${scrolled ? 'bg-maroon-deep/85' : 'bg-maroon-deep/50'}`} />
       <nav className="container-x flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5">
@@ -106,7 +108,7 @@ export default function Navbar() {
             <motion.aside
               initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.3 }}
-              className="fixed right-0 top-0 z-50 h-[100dvh] w-[min(19rem,82vw)] overflow-y-auto border-l border-gold/60 bg-maroon-gradient p-7 text-cream shadow-2xl lg:hidden"
+              className="fixed right-0 top-0 z-50 h-[100dvh] w-[min(19rem,82vw)] overflow-y-auto border-l border-gold/40 bg-maroon-deep/80 backdrop-blur-xl backdrop-saturate-150 p-7 text-cream shadow-2xl lg:hidden"
             >
               <div className="mb-6 flex items-center justify-between">
                 <img src="/logo-mark.webp" width="400" height="109" alt="SASA Party Hall" className="h-9 w-auto" />

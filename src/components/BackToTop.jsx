@@ -19,7 +19,7 @@ export default function BackToTop() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
           className="fixed bottom-6 left-6 z-40 hidden h-12 w-12 place-items-center rounded-full lg:grid
-                     border border-gold/60 bg-maroon-deep text-gold-light shadow-soft transition-colors hover:bg-gold hover:text-dark"
+                     border border-gold/60 bg-maroon-deep/75 text-gold-light backdrop-blur-md shadow-soft transition-colors hover:bg-gold hover:text-dark"
         >
           <FaArrowUp />
         </motion.button>

@@ -23,7 +23,7 @@ export default function About() {
       />
 
       {/* History */}
-      <section className="section bg-cream dark:bg-dark">
+      <section className="section glow bg-cream dark:bg-dark">
         <div className="container-x grid items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-[5vw]">
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <RevealImage src="/venue/hall.webp" srcSet="/venue/hall-small.webp 800w, /venue/hall.webp 1448w" sizes="(min-width: 1024px) 42vw, 90vw" alt="SASA Party Hall set for a birthday, with the stage at the end of the aisle" className="col-span-2 aspect-video" />
@@ -50,7 +50,7 @@ export default function About() {
       </section>
 
       {/* Our Space — area specifications */}
-      <section className="section bg-white dark:bg-dark-soft">
+      <section className="section glow bg-white dark:bg-dark-soft">
         <div className="container-x">
           <SectionTitle
             eyebrow="Our Space"
@@ -88,7 +88,7 @@ export default function About() {
             className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-3 md:gap-6"
           >
             {venueSpaces.map((v) => (
-              <motion.article key={v.name} variants={fadeUp} className="rounded-lg border border-gold/40 bg-cream p-5 dark:bg-white/5 sm:p-7">
+              <motion.article key={v.name} variants={fadeUp} className="glass-light card-lift rounded-2xl p-5 sm:p-7">
                 <h3 className="text-xl font-bold text-dark dark:text-cream">{v.name}</h3>
                 <p className="mt-1 font-semibold text-maroon dark:text-gold">{v.area.toLocaleString('en-IN')} sq. ft.</p>
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-dark/75 dark:text-cream/75">{v.text}</p>
@@ -99,7 +99,7 @@ export default function About() {
       </section>
 
       {/* Why choose us */}
-      <section className="section bg-cream dark:bg-dark">
+      <section className="section glow bg-cream dark:bg-dark">
         <div className="container-x">
           <SectionTitle eyebrow="Why SASA" title="Why Choose SASA Party Hall" subtitle="Six practical reasons families and companies book with us." />
           <motion.div
@@ -119,7 +119,7 @@ export default function About() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="section bg-white dark:bg-dark-soft">
+      <section className="section glow bg-white dark:bg-dark-soft">
         <div className="container-x grid gap-5 md:grid-cols-2 md:gap-8">
           {[
             { icon: FaBullseye, title: 'Our Mission', text: 'To transform every celebration into an extraordinary experience through elegant venues, meticulous planning, and heartfelt hospitality, ensuring every guest leaves with cherished memories.' },
@@ -131,7 +131,7 @@ export default function About() {
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, amount: 0.3 }}
-              className="glass-light !bg-cream dark:!bg-white/5 dark:border-white/10 rounded-lg p-6 sm:p-9 sm:text-center"
+              className="glass-light rounded-2xl p-6 sm:p-9 sm:text-center"
             >
               <div className="flex items-center gap-4 sm:block">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-gradient text-xl text-dark shadow-gold sm:mx-auto sm:mb-5 sm:h-16 sm:w-16 sm:text-2xl">
@@ -146,9 +146,9 @@ export default function About() {
       </section>
 
       {/* Founder Message */}
-      <section className="section bg-cream dark:bg-dark">
+      <section className="section glow bg-cream dark:bg-dark">
         <div className="container-x">
-          <div className="glass-light dark:bg-white/5 dark:border-white/10 grid items-center gap-6 rounded-lg p-6 sm:gap-10 sm:p-12 lg:grid-cols-3">
+          <div className="glass-light grid items-center gap-6 rounded-3xl p-6 sm:gap-10 sm:p-12 lg:grid-cols-3">
             <div className="text-center">
               <img
                 src="/founder.webp"

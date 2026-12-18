@@ -18,7 +18,7 @@ export default function Services() {
         image="/gallery/thumbs/interior2.jpg.webp"
       />
 
-      <section className="section bg-cream dark:bg-dark">
+      <section className="section glow bg-cream dark:bg-dark">
         <div className="container-x">
           <SectionTitle
             eyebrow="What We Offer"
@@ -40,7 +40,7 @@ export default function Services() {
       </section>
 
       {/* Kinds of events; the footer links to each one */}
-      <section className="section bg-white dark:bg-dark-soft">
+      <section className="section glow bg-white dark:bg-dark-soft">
         <div className="container-x">
           <SectionTitle eyebrow="Celebrations" title="What Can You Celebrate at SASA?" subtitle="How the hall works for the events we host most." />
           <motion.div
@@ -51,7 +51,7 @@ export default function Services() {
             className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
           >
             {celebrations.map((c) => (
-              <motion.article key={c.id} id={c.id} variants={fadeUp} className="scroll-mt-28 rounded-lg border border-gold/40 bg-cream p-5 dark:bg-white/5 sm:p-7">
+              <motion.article key={c.id} id={c.id} variants={fadeUp} className="scroll-mt-28 glass-light card-lift rounded-2xl p-5 sm:p-7">
                 <h3 className="text-xl font-bold text-dark dark:text-cream">{c.title}</h3>
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-dark/75 dark:text-cream/75">{c.text}</p>
               </motion.article>

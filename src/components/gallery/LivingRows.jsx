@@ -42,7 +42,8 @@ export default function LivingRows({ photos, onOpen }) {
     <div className="space-y-2 px-2 sm:space-y-3 sm:px-3">
       {toRows(photos, size).map((row) => (
         <motion.div
-          key={`${size}-${row[0].p.id}`}
+          // All its photos: one that joins a row already revealed would stay hidden
+          key={`${size}-${row.map(({ p }) => p.id).join('-')}`}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.14 } } }}
           initial="hidden"
           whileInView="show"

@@ -18,6 +18,11 @@
       try { if (localStorage.getItem('sasa-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
 
+    <!-- The opening plays once per visit, and never for visitors who prefer less motion -->
+    <script>
+      try { if (sessionStorage.getItem('sasa-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); } catch (e) {}
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,6 +32,7 @@
     <!-- Sections fade in with JavaScript; without it they are simply there -->
     <noscript>
       <style>
+        .intro { display: none; }
         [style*='opacity:0'], [style*='clip-path'] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
       </style>
     </noscript>

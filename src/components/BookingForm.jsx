@@ -122,7 +122,7 @@ export default function BookingForm({ date, slot, price, original, bill, extras,
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         role="status"
-        className="mx-auto max-w-3xl rounded-lg border border-gold/40 bg-white p-8 text-center shadow-soft dark:bg-white/5 sm:p-12"
+        className="mx-auto max-w-3xl glass-light rounded-3xl p-8 text-center sm:p-12"
       >
         <FaCheckCircle className="mx-auto text-6xl text-maroon dark:text-gold" />
         <h2 className="mt-6 text-2xl font-bold text-dark dark:text-cream sm:text-3xl">
@@ -166,7 +166,7 @@ export default function BookingForm({ date, slot, price, original, bill, extras,
     <form
       onSubmit={submit}
       noValidate
-      className="mx-auto w-full max-w-4xl rounded-lg border border-gold/40 bg-white p-6 shadow-soft dark:bg-white/5 sm:p-10"
+      className="mx-auto w-full max-w-4xl glass-light rounded-3xl p-6 sm:p-10"
     >
       <h2 className="text-2xl font-bold text-dark dark:text-cream sm:text-3xl">Your Details</h2>
       <p className="mt-2 font-medium text-maroon dark:text-gold">

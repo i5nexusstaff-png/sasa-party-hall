@@ -64,7 +64,7 @@ export default function Gallery() {
 
       {/* ===== All photos ===== */}
       <section className="bg-cream pb-3 dark:bg-dark">
-        <div className="sticky top-[3.75rem] z-30 bg-cream/95 py-4 backdrop-blur dark:bg-dark/95">
+        <div className="sticky top-[3.75rem] z-30 bg-cream/70 py-4 backdrop-blur-lg backdrop-saturate-150 dark:bg-dark/70">
           <div className="no-scrollbar flex gap-1 overflow-x-auto px-4 lg:justify-center">
             {galleryCategories.map((cat) => {
               const on = filter === cat;

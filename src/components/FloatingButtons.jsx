@@ -20,7 +20,7 @@ export default function FloatingButtons() {
   return (
     <>
       <div className="fixed bottom-6 right-6 z-40 hidden flex-col gap-3 lg:flex">
-        <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className={`${round} bg-[#25D366] text-white shadow-lg`}>
+        <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className={`${round} pulse-ring bg-[#25D366] text-white shadow-lg`}>
           <FaWhatsapp size={22} />
         </a>
         <a href={phone} aria-label="Call us" className={`${round} bg-gold-gradient text-dark shadow-gold`}>
@@ -30,7 +30,7 @@ export default function FloatingButtons() {
 
       <nav
         aria-label="Contact and booking"
-        className="fixed inset-x-0 bottom-0 z-40 flex h-[var(--bar)] items-stretch border-t border-gold/70 bg-maroon-deep
+        className="fixed inset-x-0 bottom-0 z-40 flex h-[var(--bar)] items-stretch border-t border-gold/40 bg-maroon-deep/85 backdrop-blur-lg
                    pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-8px_rgba(38,8,13,0.5)] lg:hidden"
       >
         <a href={phone} className={cell}><FaPhoneAlt size={17} className="text-gold" /> Call</a>

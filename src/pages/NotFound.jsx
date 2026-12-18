@@ -15,7 +15,7 @@ export default function NotFound() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="relative z-10"
+          className="glass relative z-10 rounded-3xl px-6 py-10 sm:px-16 sm:py-12"
         >
           <h1 className="font-heading text-[7rem] sm:text-[11rem] font-bold leading-none text-gradient">
             404

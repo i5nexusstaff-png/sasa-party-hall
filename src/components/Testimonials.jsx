@@ -14,7 +14,7 @@ export default function Testimonials() {
   const videos = usePublicData('testimonials?select=*&order=created_at.desc', NONE);
   if (!videos.length) return null;
   return (
-    <section className="section bg-white dark:bg-dark-soft">
+    <section className="section glow bg-white dark:bg-dark-soft">
       <div className="container-x">
         <SectionTitle
           eyebrow="Happy Customers"

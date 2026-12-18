@@ -1,8 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 
 import ErrorBoundary from './components/ErrorBoundary';
+import Intro from './components/Intro';
+import PageTransition from './components/PageTransition';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
@@ -31,12 +33,15 @@ import { updateHead } from './seo/head';
 export default function App() {
   const { pathname } = useLocation();
   const page = cleanPath(pathname);
+  const [arrivedHome] = useState(page === '/');
   useEffect(() => {
     updateHead(page);
   }, [page]);
 
   return (
     <MotionConfig reducedMotion="user">
+      {arrivedHome && <Intro />}
+      <PageTransition page={page} />
       <ScrollProgress />
       <Navbar />
       <ScrollToTop />

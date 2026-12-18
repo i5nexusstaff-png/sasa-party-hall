@@ -5,13 +5,19 @@ import App from './App.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import { pageFor } from './seo/pages';
 import { startButtonMotion } from './utils/buttonMotion';
+import { startPointerMotion } from './utils/pointerMotion';
+import { endIntro } from './lib/intro';
 import './index.css';
 
 startButtonMotion();
+startPointerMotion();
 
 // The folder the site sits in: '/', or '/test/' for the trial version
 const base = import.meta.env.BASE_URL;
 const pathname = `/${window.location.pathname.slice(base.length)}`;
+
+// Only an arrival on Home has the opening; everywhere else the page begins at once
+if (pageFor(pathname).path !== '/' || document.documentElement.classList.contains('no-intro')) endIntro();
 
 const root = document.getElementById('root');
 const app = (

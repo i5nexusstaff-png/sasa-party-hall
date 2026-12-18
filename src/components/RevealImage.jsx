@@ -3,13 +3,14 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { curtainReveal, settle } from '../utils/motion';
 
 /**
- * Image that fades in, then drifts very slightly against the scroll for depth. `className` sizes the frame. Pass `still` for images that
- * must not be cropped, such as signs with lettering.
+ * Image uncovered from the bottom up, then drifting slightly against the scroll
+ * for depth. `className` sizes the frame. Pass `still` for images that must not
+ * be cropped, such as signs with lettering.
  */
 export default function RevealImage({ src, alt, className = '', still = false, srcSet, sizes }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['-3%', '3%']);
+  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
   return (
     <motion.div
@@ -27,7 +28,7 @@ export default function RevealImage({ src, alt, className = '', still = false, s
             sizes={sizes}
             alt={alt}
             loading="lazy"
-            style={still ? undefined : { y, scale: 1.08 }}
+            style={still ? undefined : { y, scale: 1.14 }}
             className="h-full w-full object-cover"
           />
         </motion.div>
