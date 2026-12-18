@@ -67,20 +67,14 @@ export const stagePhotos = [
   'dining.jpeg', 'interior5.jpg', 'exterior3.jpg', 'events2.jpg',
 ].map(pick);
 
-// Opening doors on the Home page.
+// The hall, room by room, on the Home page. Visitors walk through the first four (HallWalk.jsx);
+// those who prefer less motion see them all as doors (SpacesShowcase.jsx).
+const room = (name) => ({ src: `/venue/${name}.webp`, thumb: `/venue/${name}-small.webp` });
 export const spaces = [
-  { title: 'The Stage', text: 'Dressed in flowers, ready for your entrance.', image: pick('interior4.jpg') },
-  { title: 'Banquet Hall', text: '2,000 Sq Ft with balcony, fully air-conditioned.', image: pick('interior2.jpg') },
-  { title: 'Dining Hall', text: '1,000 Sq Ft for banana-leaf feasts and buffets.', image: pick('dining.jpeg') },
+  { title: 'Banquet Hall', text: '2,000 Sq Ft with balcony, fully air-conditioned.', image: room('banquet') },
+  { title: 'The Stage', text: 'Dressed in your theme, ready for your entrance.', image: room('hall') },
+  { title: 'Dining Hall', text: '1,000 Sq Ft for banana-leaf feasts and buffets.', image: room('dining') },
   { title: 'Celebrations', text: 'Dance, music and an LED wall.', image: pick('events.jpeg') },
   { title: 'Grand Entrance', text: 'A red-carpet welcome for every guest.', image: pick('exterior6.jpeg') },
 ];
-
-// The walk through the hall on Home, room by room (components/HallWalk.jsx)
-const walkPhotos = {
-  'Banquet Hall': '/venue/hall.webp',
-  'The Stage': '/gallery/interior4.jpg',
-  'Dining Hall': '/gallery/dining.jpeg',
-  Celebrations: '/gallery/events.jpeg',
-};
-export const walk = Object.entries(walkPhotos).map(([title, img]) => ({ ...spaces.find((s) => s.title === title), img }));
+export const walk = spaces.slice(0, 4);

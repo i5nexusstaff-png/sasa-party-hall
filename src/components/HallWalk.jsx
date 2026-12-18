@@ -29,7 +29,7 @@ function Room({ room, i, progress, phone, near }) {
     <>
       <motion.div aria-hidden="true" style={{ clipPath: i ? clip : rim }} className="absolute inset-0 bg-gradient-to-b from-gold-light to-gold" />
       <motion.div style={{ clipPath: i ? clipLate : clip }} className="absolute inset-0 overflow-hidden bg-dark">
-        <motion.img src={room.img} alt={`${room.title} at SASA Party Hall`} loading={near ? 'eager' : 'lazy'} decoding="async" style={{ scale }} className="h-full w-full object-cover" />
+        <motion.img src={room.image.src} alt={`${room.title} at SASA Party Hall`} loading={near ? 'eager' : 'lazy'} decoding="async" style={{ scale }} className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-dark/75 via-dark/5 to-dark/30" />
       </motion.div>
     </>

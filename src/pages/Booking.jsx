@@ -137,11 +137,10 @@ function BookingTool() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, delay: 0.2, ease: luxe }}
               aria-busy={status === 'loading'}
-              // Glass on maroon: the calendar always wears its dark colours here
-              className="dark glass rounded-3xl p-4 text-cream sm:p-7"
+              className="rounded-3xl border border-gold/50 bg-white p-4 shadow-2xl dark:bg-dark-soft sm:p-7"
             >
               {offer && (
-                <p className="mb-5 flex items-center justify-center gap-2 rounded-xl border border-gold/40 bg-maroon/70 px-4 py-2.5 text-center font-semibold text-gold-light">
+                <p className="mb-5 flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-center font-semibold text-gold-light">
                   <FaTag aria-hidden="true" size={14} /> {offer}% off on {offered.length === ahead.length ? 'every date' : 'selected dates'} this month
                 </p>
               )}
@@ -266,7 +265,7 @@ function BookingShell() {
       <div className={BACKDROP} />
       <div className="container-x relative">
         <Heading />
-        <div className="mx-auto glass min-h-[34rem] max-w-[88rem] rounded-3xl p-7 text-center text-cream/85">
+        <div className="mx-auto min-h-[34rem] max-w-[88rem] rounded-3xl border border-gold/50 bg-white p-7 text-center text-dark/80 dark:bg-dark-soft dark:text-cream/80">
           <p>Loading the calendar of free dates…</p>
           <noscript>Please call or WhatsApp {site.phone} to ask about a date.</noscript>
         </div>
