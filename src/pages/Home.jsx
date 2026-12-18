@@ -40,10 +40,10 @@ export default function Home() {
       <section className="section bg-cream dark:bg-dark">
         <div className="container-x grid items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-[5vw]">
           <div className="relative">
-            <RevealImage src="/sign.webp" srcSet="/sign-small.webp 800w, /sign.webp 1637w" sizes="(min-width: 1024px) 42vw, 90vw" alt="SASA Party Hall: birthday parties, weddings and receptions, corporate events, baby showers and social gatherings" still className="aspect-[1637/886] w-full" />
-            <div className="absolute right-8 top-full -mt-3 hidden rounded-2xl bg-gold-gradient px-7 py-4 text-dark shadow-gold lg:block">
-              <p className="font-heading text-3xl font-bold">2026</p>
-              <p className="text-sm">Newly Opened</p>
+            <RevealImage src="/about.jpg" alt="Decorated reception stage with a white and gold sofa, a flower arch and a red carpet at SASA Party Hall" className="aspect-[16/10] w-full" />
+            <div className="absolute right-8 top-full -mt-6 hidden rounded-md border border-gold/40 bg-maroon-deep px-7 py-4 text-cream shadow-soft lg:block">
+              <p className="font-heading text-3xl font-semibold text-gold-light">2026</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-cream/80">Newly Opened</p>
             </div>
           </div>
 
@@ -58,7 +58,7 @@ export default function Home() {
             {/* Area specifications */}
             <div className="panel-list mt-6 sm:mt-7 sm:grid sm:grid-cols-3 sm:gap-3">
               {venueSpecs.map((s) => (
-                <div key={s.label} className="flex flex-row-reverse items-center justify-between gap-3 px-4 py-3 sm:block sm:rounded-2xl sm:border sm:border-gold/50 sm:bg-white/60 sm:dark:bg-white/5 sm:p-4 sm:text-center">
+                <div key={s.label} className="flex flex-row-reverse items-center justify-between gap-3 px-4 py-3 sm:block sm:rounded-lg sm:border sm:border-gold/50 sm:bg-white/60 sm:dark:bg-white/5 sm:p-4 sm:text-center">
                   <p className="whitespace-nowrap font-heading text-base font-bold text-maroon sm:text-lg dark:text-gold sm:whitespace-normal">{s.value}</p>
                   <p className="text-sm text-dark/75 dark:text-cream/75 sm:mt-1 sm:text-xs">{s.label}</p>
                 </div>
@@ -108,18 +108,17 @@ export default function Home() {
               <motion.li
                 key={ev.title}
                 variants={zoomIn}
-                whileHover={{ y: -8 }}
-                className="group relative w-[66vw] overflow-hidden sm:w-auto rounded-b-2xl rounded-t-[999px] border-[3px] border-gold shadow-soft"
+                className="group relative w-[66vw] overflow-hidden rounded-lg sm:w-auto"
               >
                 <img
                   src={ev.img}
                   alt={ev.alt}
                   loading="lazy"
-                  className="aspect-[5/8] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
+                  className="aspect-[5/8] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/30 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-3 pb-5 text-center sm:p-5 md:max-lg:px-1.5 md:max-lg:pb-4">
-                  <h3 className="font-heading text-lg font-bold text-white md:max-lg:text-[0.85rem] md:max-lg:leading-tight">{ev.title}</h3>
+                  <h3 className="font-heading text-xl font-semibold text-white md:max-lg:text-base md:max-lg:leading-tight">{ev.title}</h3>
                   <p className="mt-1 overflow-hidden text-sm text-cream/85 sm:max-h-0 sm:opacity-0
                                 transition-all duration-500 sm:group-hover:max-h-24 sm:group-hover:opacity-100">
                     {ev.desc}

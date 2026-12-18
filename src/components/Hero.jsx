@@ -2,11 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { FaCalendarAlt, FaChevronLeft, FaChevronRight, FaPlay } from 'react-icons/fa';
-import Curtain, { useCurtain } from './decor/Curtain';
-import Petals from './decor/Petals';
-import Toran from './decor/Toran';
-import { HangingLamp } from './decor/Lamp';
-import { LogoRibbon } from './decor/Flourish';
 import RevealText from './RevealText';
 import SlideMedia from './hero/SlideMedia';
 import SoundButton from './SoundButton';
@@ -31,21 +26,14 @@ const rise = (delay, start = true) => ({
   animate: start ? { opacity: 1, y: 0, transition: { delay, duration: 1.2, ease: luxe } } : low,
 });
 
-/** `start` is false while the stage curtain is still in front. */
 function Welcome({ start }) {
   return (
     <div className="relative isolate mx-auto w-full text-center">
-      {/* Soft shade behind the words only: the hall in the photo is bright */}
-      <div
-        aria-hidden="true"
-        className={`absolute -inset-x-5 -inset-y-14 -z-10 bg-[radial-gradient(closest-side,rgba(38,8,13,0.78),rgba(38,8,13,0.5)_55%,transparent)]
-                    transition-opacity duration-1000 lg:inset-x-[4%] lg:-inset-y-28 ${start ? '' : 'opacity-0'}`}
-      />
       <motion.h1
         initial="hidden"
         animate={start ? 'show' : 'hidden'}
         className="mx-auto text-[min(2.25rem,8.1vw)] sm:text-5xl md:text-6xl lg:text-[clamp(4.25rem,5.4vw,8.5rem)] font-bold leading-tight
-                   text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.5)]"
+                   text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]"
       >
         <motion.span
           {...rise(0.05, start)}
@@ -56,7 +44,6 @@ function Welcome({ start }) {
         <span className="block"><RevealText text="Celebrate Life's" delay={0.1} /></span>
         <motion.span {...rise(0.35, start)} className="relative inline-block pb-2 [text-shadow:none]">
           <span className="text-gradient">Beautiful Moments</span>
-          {start && <LogoRibbon delay={0.9} className="absolute -bottom-2 left-0 h-4 w-full sm:h-5" />}
         </motion.span>
       </motion.h1>
       <motion.p
@@ -104,8 +91,7 @@ const control =
   'duration-300 hover:bg-gold hover:text-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light';
 
 /**
- * Full-screen first view. The stage curtain opens completely, only then the welcome
- * text appears, and after it the admin's slides follow one another. Photos stay 7 seconds (index.css);
+ * Full-screen first view: the welcome text first, and after it the admin's slides follow one another. Photos stay 7 seconds (index.css);
  * videos play to their end, with sound until the visitor starts scrolling down.
  */
 export default function Hero({ ads }) {
@@ -115,7 +101,7 @@ export default function Hero({ ads }) {
   const textOpacity = useTransform(scrollYProgress, [0.15, 0.8], [1, 0]);
 
   const slides = [welcome, ...ads.map(fromAd)];
-  const [open, setOpen] = useCurtain();
+  const open = true;
   const [{ at, dir }, setPlace] = useState({ at: 0, dir: 1 });
   const index = at % slides.length; // the list can change once the ads have loaded
   const slide = slides[index];
@@ -162,20 +148,6 @@ export default function Hero({ ads }) {
           />
         </AnimatePresence>
       </motion.div>
-
-      <Petals count={14} dust={36} />
-      {!open && <Curtain onOpen={() => setOpen(true)} />}
-
-      {/* Thoranam and lamps hang from the navbar "beam" */}
-      <div className="pointer-events-none absolute inset-x-0 top-20 z-30">
-        <motion.div initial={false} animate={{ opacity: slide.welcome ? 1 : 0, y: slide.welcome ? 0 : -60 }} transition={{ duration: 1, ease: luxe }}>
-          <HangingLamp className="left-[6%] hidden w-16 lg:flex" chain={210} />
-          <HangingLamp className="left-[15%] hidden w-12 xl:flex" chain={120} delay={0.4} />
-          <HangingLamp className="right-[15%] hidden w-12 xl:flex" chain={120} delay={0.6} />
-          <HangingLamp className="right-[6%] hidden w-16 lg:flex" chain={210} delay={0.2} />
-        </motion.div>
-        <Toran />
-      </div>
 
       <motion.div
         style={{ opacity: textOpacity }}

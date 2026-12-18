@@ -7,7 +7,7 @@ import { site } from '../data/siteData';
  */
 export default function MapSection({ height = 'h-[19rem] sm:h-[26rem] lg:h-[max(26rem,58svh)]' }) {
   return (
-    <div className={`relative w-full overflow-hidden rounded-2xl shadow-soft ${height}`}>
+    <div className={`relative w-full overflow-hidden rounded-lg shadow-soft ${height}`}>
       <iframe
         title="SASA Party Hall location"
         src={site.mapEmbed}

@@ -7,7 +7,7 @@ export default function AcceptTerms({ accepted, onChange }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mt-7 rounded-2xl border border-gold/50 px-3 py-2 text-dark sm:px-4 dark:text-cream">
+    <div className="mt-7 rounded-lg border border-gold/50 px-3 py-2 text-dark sm:px-4 dark:text-cream">
       <div className="flex flex-wrap items-center justify-between gap-x-4">
         <label className="flex min-h-[2.75rem] cursor-pointer items-center gap-2.5 font-medium max-sm:text-[0.95rem]">
           <input type="checkbox" className="peer sr-only" checked={accepted} onChange={(e) => onChange(e.target.checked)} />

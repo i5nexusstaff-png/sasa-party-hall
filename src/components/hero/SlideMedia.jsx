@@ -47,7 +47,7 @@ export default function SlideMedia({ slide, dir, playing, sound, onProgress, onE
   // Tall posters and reels fill a phone; on wide screens they stand whole, in a gold frame
   const fit = slide.tall
     ? 'absolute inset-0 h-full w-full object-cover lg:inset-auto lg:right-[10vw] lg:top-[58%] lg:h-[70svh] lg:w-auto lg:max-w-[42vw] ' +
-      'lg:z-10 lg:-translate-y-1/2 lg:rounded-3xl lg:border-2 lg:border-gold lg:object-contain lg:shadow-2xl'
+      'lg:z-10 lg:-translate-y-1/2 lg:rounded-lg lg:border-2 lg:border-gold lg:object-contain lg:shadow-2xl'
     : 'h-full w-full object-cover';
 
   return (
@@ -65,7 +65,7 @@ export default function SlideMedia({ slide, dir, playing, sound, onProgress, onE
           </picture>
         )}
         {slide.welcome ? (
-          <div className="absolute inset-0 bg-gradient-to-b from-dark/40 via-dark/25 via-30% to-dark/95 to-75% lg:from-dark/75 lg:via-dark/45 lg:via-50% lg:to-dark/85 lg:to-100%" />
+          <div className="absolute inset-0 bg-gradient-to-b from-dark/55 via-dark/50 via-30% to-dark/95 to-75% lg:from-dark/75 lg:via-dark/60 lg:via-50% lg:to-dark/85 lg:to-100%" />
         ) : (
           <>
             <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-dark/25 lg:from-dark/90 lg:via-dark/10" />

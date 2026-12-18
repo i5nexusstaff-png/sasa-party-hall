@@ -95,15 +95,15 @@ export default function VideoCard({ video, className = '' }) {
       href={info.url}
       target="_blank"
       rel="noreferrer"
-      className={`group relative flex aspect-[3/4] w-full flex-col justify-end overflow-hidden rounded-2xl bg-maroon-gradient text-cream shadow-soft
-                  transition-transform duration-300 hover:-translate-y-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold ${className}`}
+      className={`group relative flex aspect-[3/4] w-full flex-col justify-end overflow-hidden rounded-lg bg-maroon-gradient text-cream shadow-soft
+                  focus:outline-none focus-visible:ring-4 focus-visible:ring-gold ${className}`}
     >
       {/* Upright videos fill the card; wide ones sit on top, above the text */}
       <span className={`absolute inset-x-0 top-0 ${tall ? 'bottom-0' : 'h-[55%]'}`}>
         {near && (instagram ? <InstagramCover url={info.url} onShape={setTall} /> : <YoutubeCover id={info.id} tall={info.tall} />)}
         {tall && <span className="absolute inset-0 bg-gradient-to-t from-dark via-dark/30 to-transparent" />}
         <span className="absolute inset-0 grid place-items-center">
-          <span className="grid h-16 w-16 place-items-center xl:h-20 xl:w-20 rounded-full bg-gold-gradient text-dark shadow-lg transition-transform duration-300 group-hover:scale-110">
+          <span className="grid h-16 w-16 place-items-center xl:h-20 xl:w-20 rounded-full border border-white/70 bg-dark/40 text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-gold group-hover:text-dark group-hover:border-gold">
             <FaPlay size={20} className="ml-1" />
           </span>
         </span>

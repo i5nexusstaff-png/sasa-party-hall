@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaArrowRight } from 'react-icons/fa';
 import RevealText from './RevealText';
-import Petals from './decor/Petals';
 import { spaces } from '../data/gallery';
 import { curtainReveal, stagger } from '../utils/motion';
 
@@ -15,9 +14,7 @@ export default function SpacesShowcase() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="relative flex flex-col overflow-hidden bg-maroon-gradient pb-12 pt-14 lg:min-h-[100svh] lg:pb-3 lg:pt-24">
-      <Petals count={6} dust={36} />
-
+    <section className="relative flex flex-col overflow-hidden bg-maroon-gradient pb-12 pt-16 lg:pb-16 lg:pt-28">
       <motion.div
         initial="hidden"
         whileInView="show"
@@ -37,7 +34,7 @@ export default function SpacesShowcase() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
-        className="relative flex h-[34rem] flex-col gap-2 px-5 sm:gap-3 sm:px-8 lg:h-auto lg:flex-1 lg:flex-row lg:px-3"
+        className="relative flex h-[34rem] flex-col gap-2 px-5 sm:gap-3 sm:px-8 lg:h-[36rem] lg:flex-row lg:px-[clamp(1.25rem,5vw,9rem)]"
       >
         {spaces.map((s, i) => {
           const open = i === active;
@@ -51,7 +48,7 @@ export default function SpacesShowcase() {
               onClick={() => setActive(i)}
               aria-expanded={open}
               aria-label={`${s.title}. ${s.text}`}
-              className={`relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-2xl text-left
+              className={`relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-lg text-left
                 transition-[flex-grow] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]
                 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold
                 ${open ? 'grow-[6]' : 'grow'}`}

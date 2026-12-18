@@ -36,7 +36,7 @@ export function HomeAds({ ads }) {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            className={`grid overflow-hidden rounded-3xl border-2 border-gold bg-maroon-gradient shadow-soft ${ad.media_url ? 'lg:grid-cols-2' : ''}`}
+            className={`grid overflow-hidden rounded-lg border-2 border-gold bg-maroon-gradient shadow-soft ${ad.media_url ? 'lg:grid-cols-2' : ''}`}
           >
             {ad.media_url && (
               <motion.div variants={curtainReveal}>
@@ -110,7 +110,7 @@ export function PopupAd({ ad }) {
             exit={{ y: 40, scale: 0.96 }}
             transition={{ duration: 0.7, ease: luxe }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg overflow-hidden rounded-3xl border-2 border-gold bg-maroon-gradient text-center shadow-2xl outline-none"
+            className="relative w-full max-w-lg overflow-hidden rounded-lg border-2 border-gold bg-maroon-gradient text-center shadow-2xl outline-none"
           >
             <button
               type="button"

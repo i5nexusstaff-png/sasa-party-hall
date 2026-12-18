@@ -11,8 +11,6 @@ import BookingForm, { emptyForm } from '../components/BookingForm';
 import Invoice from '../components/booking/Invoice';
 import MonthCalendar, { specialLook } from '../components/booking/MonthCalendar';
 import SlotPicker from '../components/booking/SlotPicker';
-import Petals from '../components/decor/Petals';
-import Toran from '../components/decor/Toran';
 import { useInBrowser } from '../hooks/useMediaQuery';
 import { useAvailability } from '../hooks/useAvailability';
 import { useBilling } from '../hooks/useBilling';
@@ -128,10 +126,6 @@ function BookingTool() {
     <>
       <section className={FIRST_SCREEN}>
         <div className={BACKDROP} />
-        <Petals count={8} dust={36} />
-        <div className="pointer-events-none absolute inset-x-0 top-20">
-          <Toran maxDrops={1} />
-        </div>
 
         <div className="container-x relative">
           <Heading />
@@ -143,7 +137,7 @@ function BookingTool() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.1, delay: 0.2, ease: luxe }}
               aria-busy={status === 'loading'}
-              className="rounded-3xl border-2 border-gold bg-white p-4 shadow-2xl dark:bg-dark-soft sm:p-7"
+              className="rounded-lg border-2 border-gold bg-white p-4 shadow-2xl dark:bg-dark-soft sm:p-7"
             >
               {offer && (
                 <p className="mb-5 flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-center font-semibold text-gold-light">
@@ -271,7 +265,7 @@ function BookingShell() {
       <div className={BACKDROP} />
       <div className="container-x relative">
         <Heading />
-        <div className="mx-auto min-h-[34rem] max-w-[88rem] rounded-3xl border-2 border-gold bg-white p-7 text-center text-dark/80 dark:bg-dark-soft dark:text-cream/80">
+        <div className="mx-auto min-h-[34rem] max-w-[88rem] rounded-lg border-2 border-gold bg-white p-7 text-center text-dark/80 dark:bg-dark-soft dark:text-cream/80">
           <p>Loading the calendar of free dates…</p>
           <noscript>Please call or WhatsApp {site.phone} to ask about a date.</noscript>
         </div>
@@ -294,7 +288,7 @@ function HowItWorks() {
         <SectionTitle eyebrow="Simple Booking" title="How to Book SASA Party Hall" subtitle="Four steps, about a minute, and no payment online." />
         <ol className="mx-auto grid max-w-[88rem] gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
           {steps.map(([title, text], i) => (
-            <li key={title} className="rounded-2xl border border-gold/40 bg-cream p-5 dark:bg-white/5 sm:p-7">
+            <li key={title} className="rounded-lg border border-gold/40 bg-cream p-5 dark:bg-white/5 sm:p-7">
               <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-gold-gradient font-bold text-dark">{i + 1}</span>
               <h3 className="mt-4 text-lg font-bold text-dark dark:text-cream">{title}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-dark/75 dark:text-cream/75">{text}</p>

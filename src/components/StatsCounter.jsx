@@ -8,8 +8,8 @@ export default function StatsCounter({ icon: Icon, value, suffix = '', label }) 
 
   return (
     <div ref={ref} className="text-center">
-      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full
-                      bg-gold-gradient text-dark text-2xl shadow-gold">
+      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full
+                      border border-gold/60 text-xl text-maroon dark:text-gold">
         <Icon />
       </div>
       <div className="text-4xl sm:text-5xl font-bold text-maroon dark:text-gold font-heading">

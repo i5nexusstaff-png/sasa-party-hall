@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import {
   FaUser, FaPhone, FaEnvelope, FaUsers, FaCommentDots, FaCheckCircle, FaWhatsapp, FaPaperPlane,
@@ -9,7 +8,6 @@ import { site } from '../data/siteData';
 import { connected, rpc } from '../lib/api';
 import { billText } from '../lib/billing';
 import { longDate, rupees, slotName } from '../lib/booking';
-import Petals from './decor/Petals';
 import AcceptTerms from './booking/AcceptTerms';
 import Price from './booking/Price';
 
@@ -124,9 +122,8 @@ export default function BookingForm({ date, slot, price, original, bill, extras,
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         role="status"
-        className="mx-auto max-w-3xl rounded-3xl border border-gold/40 bg-white p-8 text-center shadow-soft dark:bg-white/5 sm:p-12"
+        className="mx-auto max-w-3xl rounded-lg border border-gold/40 bg-white p-8 text-center shadow-soft dark:bg-white/5 sm:p-12"
       >
-        {createPortal(<Petals burst count={130} className="fixed inset-0 z-[70]" />, document.body)}
         <FaCheckCircle className="mx-auto text-6xl text-maroon dark:text-gold" />
         <h2 className="mt-6 text-2xl font-bold text-dark dark:text-cream sm:text-3xl">
           {sent.reference ? 'Booking Request Received' : 'Send Your Request on WhatsApp'}
@@ -169,7 +166,7 @@ export default function BookingForm({ date, slot, price, original, bill, extras,
     <form
       onSubmit={submit}
       noValidate
-      className="mx-auto w-full max-w-4xl rounded-3xl border border-gold/40 bg-white p-6 shadow-soft dark:bg-white/5 sm:p-10"
+      className="mx-auto w-full max-w-4xl rounded-lg border border-gold/40 bg-white p-6 shadow-soft dark:bg-white/5 sm:p-10"
     >
       <h2 className="text-2xl font-bold text-dark dark:text-cream sm:text-3xl">Your Details</h2>
       <p className="mt-2 font-medium text-maroon dark:text-gold">

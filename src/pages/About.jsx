@@ -64,7 +64,7 @@ export default function About() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            className="mx-auto max-w-4xl overflow-hidden rounded-2xl shadow-soft"
+            className="mx-auto max-w-4xl overflow-hidden rounded-lg shadow-soft"
           >
             <div className="grid grid-cols-1 sm:grid-cols-3">
               {venueSpecs.map((s) => (
@@ -88,7 +88,7 @@ export default function About() {
             className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-3 md:gap-6"
           >
             {venueSpaces.map((v) => (
-              <motion.article key={v.name} variants={fadeUp} className="rounded-2xl border border-gold/40 bg-cream p-5 dark:bg-white/5 sm:p-7">
+              <motion.article key={v.name} variants={fadeUp} className="rounded-lg border border-gold/40 bg-cream p-5 dark:bg-white/5 sm:p-7">
                 <h3 className="text-xl font-bold text-dark dark:text-cream">{v.name}</h3>
                 <p className="mt-1 font-semibold text-maroon dark:text-gold">{v.area.toLocaleString('en-IN')} sq. ft.</p>
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-dark/75 dark:text-cream/75">{v.text}</p>
@@ -131,7 +131,7 @@ export default function About() {
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, amount: 0.3 }}
-              className="glass-light !bg-cream dark:!bg-white/5 dark:border-white/10 rounded-3xl p-6 sm:p-9 sm:text-center"
+              className="glass-light !bg-cream dark:!bg-white/5 dark:border-white/10 rounded-lg p-6 sm:p-9 sm:text-center"
             >
               <div className="flex items-center gap-4 sm:block">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-gradient text-xl text-dark shadow-gold sm:mx-auto sm:mb-5 sm:h-16 sm:w-16 sm:text-2xl">
@@ -148,7 +148,7 @@ export default function About() {
       {/* Founder Message */}
       <section className="section bg-cream dark:bg-dark">
         <div className="container-x">
-          <div className="glass-light dark:bg-white/5 dark:border-white/10 grid items-center gap-6 rounded-3xl p-6 sm:gap-10 sm:p-12 lg:grid-cols-3">
+          <div className="glass-light dark:bg-white/5 dark:border-white/10 grid items-center gap-6 rounded-lg p-6 sm:gap-10 sm:p-12 lg:grid-cols-3">
             <div className="text-center">
               <img
                 src="/founder.webp"

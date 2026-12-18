@@ -28,22 +28,21 @@ export default {
           soft: '#360D14',
           softer: '#4B141D',
         },
-        cream: '#FFF8EA',
+        cream: '#FAF7F2',
         accent: '#FBE59A',
       },
       fontFamily: {
-        // Roman capitals over a clean sans, like the SASA sign on the stage.
-        // Cinzel is loaded up to 600 only, so font-bold headings stay refined.
-        heading: ['Cinzel', '"Noto Serif Tamil"', 'serif'],
+        // A classic serif over a clean sans: calm and hotel-like.
+        heading: ['"Cormorant Garamond"', '"Noto Serif Tamil"', 'Georgia', 'serif'],
         body: ['Jost', 'sans-serif'],
       },
       boxShadow: {
         soft: '0 10px 40px -10px rgba(74,7,16,0.22)',
-        gold: '0 10px 36px -10px rgba(224,165,68,0.6)',
+        gold: '0 6px 18px -8px rgba(154,95,20,0.35)',
         glass: '0 8px 32px 0 rgba(74, 7, 16, 0.15)',
       },
       backgroundImage: {
-        'gold-gradient': 'linear-gradient(135deg, #FBE59A 0%, #E0A544 52%, #C17C28 100%)',
+        'gold-gradient': 'linear-gradient(180deg, #E8B65C 0%, #D69B3C 100%)',
         'maroon-gradient': 'linear-gradient(150deg, #7B0D17 0%, #4A0710 100%)',
         'ribbon-gradient': 'linear-gradient(90deg, #8FB4FF 0%, #F07BE6 45%, #FBE59A 100%)',
       },

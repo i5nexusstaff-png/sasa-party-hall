@@ -13,7 +13,7 @@ export default function Invoice({ date, slot, bill, items, extras, onExtras, loc
   return (
     <div className="space-y-6 text-dark dark:text-cream">
       {!locked && choices.length > 0 && (
-        <fieldset className="rounded-3xl border border-gold/40 bg-white p-6 shadow-soft dark:bg-white/5 sm:p-8">
+        <fieldset className="rounded-lg border border-gold/40 bg-white p-6 shadow-soft dark:bg-white/5 sm:p-8">
           <legend className="sr-only">Extras</legend>
           <h2 className="text-2xl font-bold">Add Extras</h2>
           <p className="mt-1 text-dark/75 dark:text-cream/75">Only if you need them.</p>
@@ -23,7 +23,7 @@ export default function Invoice({ date, slot, bill, items, extras, onExtras, loc
               return (
                 <label
                   key={i.id}
-                  className={`flex min-h-[4rem] cursor-pointer items-center gap-4 rounded-2xl border-2 px-4 py-3 transition-colors
+                  className={`flex min-h-[4rem] cursor-pointer items-center gap-4 rounded-lg border-2 px-4 py-3 transition-colors
                     focus-within:ring-2 focus-within:ring-gold ${on ? 'border-gold bg-gold-light/30 dark:bg-gold/15' : 'border-gold/30 hover:border-gold'}`}
                 >
                   <span className="min-w-0 flex-1">
@@ -55,7 +55,7 @@ export default function Invoice({ date, slot, bill, items, extras, onExtras, loc
         </fieldset>
       )}
 
-      <section aria-label="Invoice" className="overflow-hidden rounded-3xl border-2 border-gold bg-white shadow-soft dark:bg-dark-soft">
+      <section aria-label="Invoice" className="overflow-hidden rounded-lg border-2 border-gold bg-white shadow-soft dark:bg-dark-soft">
         <div className="flex items-center justify-between gap-4 bg-maroon-deep px-6 py-5 text-cream sm:px-8">
           <div>
             <h2 className="text-2xl font-bold text-white">Invoice</h2>

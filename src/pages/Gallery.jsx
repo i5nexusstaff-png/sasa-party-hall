@@ -5,8 +5,6 @@ import PageWrapper from '../components/PageWrapper';
 import Breadcrumb from '../components/Breadcrumb';
 import RevealText from '../components/RevealText';
 import CTASection from '../components/CTASection';
-import Petals from '../components/decor/Petals';
-import Toran from '../components/decor/Toran';
 import StageCarousel from '../components/gallery/StageCarousel';
 import LivingRows from '../components/gallery/LivingRows';
 import Lightbox from '../components/gallery/Lightbox';
@@ -47,14 +45,6 @@ export default function Gallery() {
       {/* ===== Rotating stage ===== */}
       <section className="relative flex flex-col justify-center overflow-hidden bg-maroon-deep pb-12 pt-40 lg:min-h-[100svh] lg:pb-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,#8d121f_0%,#4a0710_55%,#26080d_100%)]" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <span className="beam left-[2%]" style={{ '--from': '-20deg', '--to': '2deg' }} />
-          <span className="beam right-[2%]" style={{ '--from': '20deg', '--to': '-2deg', animationDelay: '-6s' }} />
-        </div>
-        <Petals count={10} dust={50} />
-        <div className="pointer-events-none absolute inset-x-0 top-20">
-          <Toran maxDrops={2} />
-        </div>
 
         <motion.div initial="hidden" animate="show" className="container-x relative mb-8 text-center">
           <h1 className="text-[2rem]/[2.5rem] font-bold text-white sm:text-5xl lg:text-6xl">

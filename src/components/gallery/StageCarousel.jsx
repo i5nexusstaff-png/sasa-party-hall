@@ -65,7 +65,7 @@ export default function StageCarousel({ photos, onOpen, paused }) {
               }}
               transition={{ duration: 1.3, ease: luxe }}
               style={{ zIndex: 10 - far, pointerEvents: far > 2 ? 'none' : 'auto' }}
-              className="floor-reflection absolute left-1/2 top-0 aspect-[16/10] h-full rounded-2xl focus:outline-none
+              className="floor-reflection absolute left-1/2 top-0 aspect-[16/10] h-full rounded-lg focus:outline-none
                          focus-visible:ring-4 focus-visible:ring-gold-light"
             >
               <img
@@ -75,13 +75,13 @@ export default function StageCarousel({ photos, onOpen, paused }) {
                 loading={far > 1 ? 'lazy' : undefined}
                 alt={p.alt}
                 draggable="false"
-                className="h-full w-full rounded-2xl border-2 border-gold/80 object-cover"
+                className="h-full w-full rounded-lg border-2 border-gold/80 object-cover"
               />
               <motion.span
                 initial={false}
                 animate={{ opacity: Math.min(far, 2) * 0.34 }}
                 transition={{ duration: 1.3, ease: luxe }}
-                className="absolute inset-0 rounded-2xl bg-dark"
+                className="absolute inset-0 rounded-lg bg-dark"
               />
             </motion.button>
           );

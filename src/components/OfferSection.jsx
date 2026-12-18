@@ -2,15 +2,9 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaEnvelopeOpenText, FaFilm, FaGift } from 'react-icons/fa';
 import { offer } from '../data/siteData';
-import { stagger } from '../utils/motion';
+import { fadeUp, stagger } from '../utils/motion';
 
 const icons = { invite: FaEnvelopeOpenText, video: FaFilm };
-
-// Gift cards swing down on a thread, like tags on a wedding gift.
-const drop = {
-  hidden: { opacity: 0, y: -50, rotate: -9 },
-  show: { opacity: 1, y: 0, rotate: 0, transition: { type: 'spring', stiffness: 110, damping: 9 } },
-};
 
 /** Current booking offer. Set `offer.active` to false in siteData.js to hide it. */
 export default function OfferSection() {
@@ -18,7 +12,7 @@ export default function OfferSection() {
 
   return (
     <section className="relative overflow-hidden bg-maroon-gradient text-cream">
-      <div className="h-1.5 bg-gold-gradient" />
+      <div className="h-px bg-gold/50" />
       {/* Phones: words, gifts, button. Computers: gifts beside the words and button. */}
       <div className="container-x grid gap-x-10 py-12 text-center lg:grid-cols-2 lg:py-16 lg:text-left">
         <div className="lg:self-end">
@@ -40,14 +34,12 @@ export default function OfferSection() {
             return (
               <motion.li
                 key={g.title}
-                variants={drop}
-                whileHover={{ rotate: [0, -2.5, 2, 0], transition: { duration: 0.6 } }}
-                className="relative origin-top rounded-2xl border-2 border-gold bg-cream px-3 pb-5 pt-9 text-center sm:px-6 sm:pb-7 text-dark shadow-gold"
+                variants={fadeUp}
+                className="rounded-lg border border-gold/40 bg-white/5 px-3 py-6 text-center sm:px-6 sm:py-8"
               >
-                <span className="absolute left-1/2 top-3 h-3 w-3 -translate-x-1/2 rounded-full bg-maroon-deep ring-2 ring-gold" />
-                <Icon className="mx-auto text-3xl text-maroon sm:text-4xl" />
-                <h3 className="mt-3 text-base font-bold leading-tight sm:mt-4 sm:text-xl">{g.title}</h3>
-                <p className="mt-1 font-semibold uppercase tracking-widest text-maroon">Free</p>
+                <Icon className="mx-auto text-2xl text-gold-light sm:text-3xl" />
+                <h3 className="mt-3 text-lg font-semibold leading-tight text-white sm:mt-4 sm:text-2xl">{g.title}</h3>
+                <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">Free</p>
               </motion.li>
             );
           })}
@@ -60,7 +52,7 @@ export default function OfferSection() {
           <p className="mt-3 text-xs text-cream/70">{offer.note}</p>
         </div>
       </div>
-      <div className="h-1.5 bg-gold-gradient" />
+      <div className="h-px bg-gold/50" />
     </section>
   );
 }

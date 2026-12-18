@@ -24,7 +24,7 @@ export default function Faq() {
                 <FaqList items={g.items} />
               </div>
             ))}
-            <div className="rounded-3xl border border-gold/50 bg-white p-6 text-center shadow-soft dark:bg-white/5 sm:p-9">
+            <div className="rounded-lg border border-gold/50 bg-white p-6 text-center shadow-soft dark:bg-white/5 sm:p-9">
               <h2 className="text-xl font-bold text-dark dark:text-cream sm:text-2xl">Still Have a Question?</h2>
               <p className="mt-2 text-dark/75 dark:text-cream/75">Call or message us any day from 9:00 AM to 9:00 PM.</p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
