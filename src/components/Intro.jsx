@@ -75,7 +75,7 @@ export default function Intro() {
     }
     const W = innerWidth;
     const H = innerHeight;
-    const density = Math.min(devicePixelRatio || 1, W < 768 ? 1.5 : 2);
+    const density = Math.min(devicePixelRatio || 1, 1.5);
     el.width = W * density;
     el.height = H * density;
     pen.scale(density, density);
@@ -91,6 +91,7 @@ export default function Intro() {
     const left = (W - width) / 2;
     const top = (H - height) / 2;
     let dust = [];
+    const glowing = document.createElement('canvas'); // the logo with its glow, drawn once
     let frame = 0;
     let began = 0;
     let jump = 0;
@@ -129,12 +130,13 @@ export default function Intro() {
         pen.globalCompositeOperation = 'destination-out';
         pen.fill();
         pen.globalCompositeOperation = 'source-over';
-        pen.lineWidth = 3;
-        pen.strokeStyle = '#e8b65c';
-        pen.shadowColor = '#fbe59a';
-        pen.shadowBlur = 28;
-        pen.stroke();
-        pen.shadowBlur = 0;
+        // Wide faint lines under a thin bright one: a glow without the slow canvas shadow
+        [[26, 0.07], [14, 0.14], [3, 1]].forEach(([thick, alpha]) => {
+          pen.lineWidth = thick;
+          pen.globalAlpha = alpha;
+          pen.strokeStyle = '#e8b65c';
+          pen.stroke();
+        });
       }
 
       // The real logo fades in over the specks once they are in place
@@ -153,10 +155,7 @@ export default function Intro() {
       }
       if (solid > 0) {
         pen.globalAlpha = solid;
-        pen.shadowColor = 'rgba(232, 182, 92, 0.55)';
-        pen.shadowBlur = 40;
-        pen.drawImage(logo, left, top, width, height);
-        pen.shadowBlur = 0;
+        pen.drawImage(glowing, left - 60, top - 60, width + 120, height + 120);
       }
       frame = requestAnimationFrame(draw);
     };
@@ -166,8 +165,15 @@ export default function Intro() {
       else finish();
     };
     logo.onload = () => {
+      glowing.width = (width + 120) * density;
+      glowing.height = (height + 120) * density;
+      const g = glowing.getContext('2d');
+      g.scale(density, density);
+      g.shadowColor = 'rgba(232, 182, 92, 0.55)';
+      g.shadowBlur = 40 * density;
+      g.drawImage(logo, 60, 60, width, height);
       try {
-        dust = specks(logo, width, height, left, top, W < 768 ? 2000 : 5000);
+        dust = specks(logo, width, height, left, top, W < 768 ? 1300 : 3400);
       } catch { /* a browser that does not let pictures be read: the logo simply fades in */ }
       frame = requestAnimationFrame(draw);
       el.parentElement.style.background = 'none';

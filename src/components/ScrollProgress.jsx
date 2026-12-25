@@ -1,16 +1,9 @@
-import { useScrollPosition } from '../hooks/useScrollPosition';
+import { motion, useScroll } from 'framer-motion';
 
-/**
- * Thin gold progress line, fixed to the top of the viewport.
- */
+/** Thin gold progress line, fixed to the top of the viewport. */
 export default function ScrollProgress() {
-  const { progress } = useScrollPosition();
+  const { scrollYProgress } = useScroll();
   return (
-    <div className="fixed inset-x-0 top-0 z-[60] h-0.5 bg-transparent">
-      <div
-        className="h-full bg-gold transition-[width] duration-150 ease-out"
-        style={{ width: `${progress}%` }}
-      />
-    </div>
+    <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gold" />
   );
 }

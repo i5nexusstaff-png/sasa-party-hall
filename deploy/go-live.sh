@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Puts the new website on https://sasapartyhall.com and sends /test to it.
 # Run it on the server, in the project folder:   bash deploy/go-live.sh
-# The first time it also changes the nginx settings; after that it only updates the website.
+# It also sets up nginx the first time, and again when the rules in nginx_go_live.py change.
 # The old website's files are never touched. To go back:   bash deploy/go-live.sh undo
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -41,7 +41,7 @@ cp -r dist/. "$SITE/main/"
 cp -r dist-test/admin/. "$SITE/admin/"
 chmod -R a+rX "$SITE/main" "$SITE/admin"
 
-# ---- nginx settings, the first time only ----
+# ---- nginx settings, only when something in them changes ----
 nginx -t 2>/dev/null || stop "nginx already reports a problem. Run: nginx -t"
 # The files nginx itself says it uses, wherever they are. They are often links
 # (sites-enabled -> sites-available), so the real file is the one to change
@@ -76,7 +76,7 @@ if [ "$changed" != already ]; then
   restore() {
     cp "$backup/settings.conf" "$changed"
     nginx -t 2>/dev/null && systemctl reload nginx
-    stop "$1. The old website is back as it was."
+    stop "$1. The settings are back as they were."
   }
   cat "$draft" > "$changed"
   rm -f "$draft"
@@ -91,8 +91,8 @@ if [ "$changed" != already ]; then
     live "$page" > /dev/null || restore "$page did not open"
   done
   home=$(live /) && [[ $home == *sasa-intro* ]] || restore "the main address did not show the new website"
-  rm -rf "$BACKUPS/first"
-  cp -r "$backup" "$BACKUPS/first"
+  # "undo" goes back to the settings from before the very first time
+  [ -d "$BACKUPS/first" ] || cp -r "$backup" "$BACKUPS/first"
 fi
 
 say "Done. The new website is at https://$DOMAIN and /test leads to it."

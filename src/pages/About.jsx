@@ -85,7 +85,7 @@ export default function About() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
-            className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-3 md:gap-6"
+            className="lift-stage mt-8 grid gap-4 sm:mt-10 md:grid-cols-3 md:gap-6"
           >
             {venueSpaces.map((v) => (
               <motion.article key={v.name} variants={fadeUp} className="glass-light card-lift rounded-2xl p-5 sm:p-7">

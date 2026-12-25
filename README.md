@@ -15,7 +15,8 @@ and **Supabase**.
 - Framer Motion page & scroll animations, parallax CTA, animated counters
 - Filterable gallery with lightbox
 - Booking calendar with morning, night and full-day slots, live availability and prices
-- Separate admin website (`admin/`) for bookings, date rates, ads and gallery photos
+- Enquiry pop-up after 25 seconds; its leads are listed in the admin and download as Excel
+- Separate admin website (`admin/`) for bookings, leads, date rates, ads and gallery photos
 - Full-screen opening slideshow of photos and videos, managed in the admin and stored in Cloudinary
 - Sticky navbar, scroll progress bar, back-to-top, floating WhatsApp & Call buttons
 - Every page is built as finished HTML with its own title, description and structured data,

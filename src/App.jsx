@@ -11,6 +11,7 @@ import ScrollProgress from './components/ScrollProgress';
 import ScrollToTop from './components/ScrollToTop';
 import BackToTop from './components/BackToTop';
 import FloatingButtons from './components/FloatingButtons';
+import EnquiryPopup from './components/EnquiryPopup';
 
 // Pages are imported eagerly — the whole site is small, so this makes
 // navigation instant (no loading screen between pages).
@@ -65,6 +66,7 @@ export default function App() {
       <Footer />
       <BackToTop />
       <FloatingButtons />
+      <EnquiryPopup />
     </MotionConfig>
   );
 }

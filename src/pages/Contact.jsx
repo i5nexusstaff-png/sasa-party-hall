@@ -38,7 +38,7 @@ export default function Contact() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
-            className="panel-list sm:grid sm:gap-6 sm:grid-cols-2 sm:max-lg:[&>:last-child]:col-span-2 lg:grid-cols-3"
+            className="lift-stage panel-list sm:grid sm:gap-6 sm:grid-cols-2 sm:max-lg:[&>:last-child]:col-span-2 lg:grid-cols-3"
           >
             {cards.map((c) => <ContactCard key={c.label} {...c} />)}
           </motion.div>

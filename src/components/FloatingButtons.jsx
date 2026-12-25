@@ -30,7 +30,7 @@ export default function FloatingButtons() {
 
       <nav
         aria-label="Contact and booking"
-        className="fixed inset-x-0 bottom-0 z-40 flex h-[var(--bar)] items-stretch border-t border-gold/40 bg-maroon-deep/85 backdrop-blur-lg
+        className="fixed inset-x-0 bottom-0 z-40 flex h-[var(--bar)] items-stretch border-t border-gold/40 bg-maroon-deep/95
                    pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-8px_rgba(38,8,13,0.5)] lg:hidden"
       >
         <a href={phone} className={cell}><FaPhoneAlt size={17} className="text-gold" /> Call</a>

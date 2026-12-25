@@ -22,7 +22,7 @@ function Row({ direction, speed }) {
 
   return (
     <div ref={box} className="overflow-hidden">
-      <motion.div style={{ x, skewX }} className="flex w-max">
+      <motion.div style={{ x, skewX }} className="flex w-max will-change-transform">
         {[0, 1].map((half) => (
           <div key={half} className="flex shrink-0 items-center">
             {names.map((name, i) => (

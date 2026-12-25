@@ -1,11 +1,12 @@
 import { Fragment, useEffect, useState } from 'react';
-import { FaCalendarAlt, FaBullhorn, FaImages, FaInbox, FaSignOutAlt, FaStar, FaVideo } from 'react-icons/fa';
+import { FaCalendarAlt, FaBullhorn, FaImages, FaInbox, FaSignOutAlt, FaStar, FaUserPlus, FaVideo } from 'react-icons/fa';
 import { connected, run, supabase } from './supabase';
 import { AskHost } from './controls';
 import ErrorBoundary from '../../src/components/ErrorBoundary';
 import { today } from '../../src/lib/booking';
 import Login from './Login';
 import Bookings from './Bookings';
+import Leads from './Leads';
 import Dates from './Dates';
 import SpecialDates from './SpecialDates';
 import Ads from './Ads';
@@ -15,6 +16,7 @@ import Testimonials from './Testimonials';
 // `part` starts a group in the side menu
 const pages = [
   { id: 'bookings', name: 'Bookings', icon: FaInbox, page: Bookings, part: 'Hall' },
+  { id: 'leads', name: 'Leads', icon: FaUserPlus, page: Leads },
   { id: 'dates', name: 'Dates & Rates', icon: FaCalendarAlt, page: Dates },
   { id: 'special', name: 'Special Dates', icon: FaStar, page: SpecialDates },
   { id: 'ads', name: 'Ads', icon: FaBullhorn, page: Ads, part: 'Website' },
@@ -40,6 +42,7 @@ export default function App() {
   const [access, setAccess] = useState('checking'); // checking | yes | no | error text
   const [current, setCurrent] = useState(fromHash);
   const [requests, setRequests] = useState(0); // new booking requests, shown in the menu
+  const [leads, setLeads] = useState(0); // new leads, too
 
   useEffect(() => {
     if (!connected) return undefined;
@@ -60,10 +63,12 @@ export default function App() {
 
   useEffect(() => {
     if (access !== 'yes') return undefined;
-    const count = () =>
+    const count = () => {
       run(supabase.from('bookings').select('id').eq('status', 'pending').gte('event_date', today()))
         .then((rows) => setRequests(rows.length))
         .catch(() => {}); // the open page shows connection problems
+      run(supabase.from('leads').select('id').eq('status', 'new')).then((rows) => setLeads(rows.length)).catch(() => {});
+    };
     count();
     const t = setInterval(count, 60000);
     window.addEventListener('focus', count);
@@ -99,6 +104,7 @@ export default function App() {
   }
 
   const Page = current.page;
+  const waiting = { bookings: [requests, 'new requests'], leads: [leads, 'new leads'] };
   return (
     <div className="min-h-screen pb-20 lg:pb-0 lg:pl-60">
       <header className="flex items-center justify-between bg-maroon-deep px-5 py-3 lg:fixed lg:inset-y-0 lg:left-0 lg:z-20 lg:w-60 lg:flex-col lg:items-stretch lg:justify-start lg:overflow-y-auto lg:border-r lg:border-gold/60 lg:bg-maroon-gradient lg:p-5">
@@ -120,9 +126,9 @@ export default function App() {
                     ${on ? 'bg-maroon text-gold-light' : 'text-cream/85 hover:text-gold-light'}`}
                 >
                   <Icon className="text-lg" /> {name}
-                  {id === 'bookings' && requests > 0 && (
+                  {waiting[id]?.[0] > 0 && (
                     <span className="absolute right-1 top-1 grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-gold-light px-1.5 text-xs font-bold text-maroon-deep lg:static lg:ml-auto">
-                      {requests}<span className="sr-only"> new requests</span>
+                      {waiting[id][0]}<span className="sr-only"> {waiting[id][1]}</span>
                     </span>
                   )}
                 </a>
@@ -136,7 +142,7 @@ export default function App() {
       </header>
       <main className="mx-auto max-w-7xl p-4 sm:p-8">
         <ErrorBoundary key={current.id} message="Your data is safe. Load the page again; if it still does not open, check your internet.">
-          <Page onRequests={setRequests} />
+          <Page onRequests={setRequests} onLeads={setLeads} />
         </ErrorBoundary>
       </main>
       <AskHost />

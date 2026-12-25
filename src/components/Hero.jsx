@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMoti
 import { FaCalendarAlt, FaChevronLeft, FaChevronRight, FaPlay } from 'react-icons/fa';
 import GoldDust from './GoldDust';
 import RevealText from './RevealText';
+import Shine from './Shine';
 import SlideMedia from './hero/SlideMedia';
 import SoundButton from './SoundButton';
 import { AdButton } from './Ads';
@@ -51,7 +52,7 @@ function Welcome({ start, tilt }) {
         </motion.span>{' '}
         <span className="block"><RevealText text="Celebrate Life's" delay={0.1} /></span>
         <motion.span {...rise(0.35, start)} className="relative inline-block pb-2 [text-shadow:none]">
-          <span className="text-shine">Beautiful Moments</span>
+          <Shine>Beautiful Moments</Shine>
         </motion.span>
       </motion.h1>
       <motion.p
@@ -95,7 +96,7 @@ function AdText({ slide }) {
 }
 
 const control =
-  'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/30 bg-dark/40 text-gold-light backdrop-blur-md transition-colors ' +
+  'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/30 bg-dark/55 text-gold-light transition-colors ' +
   'duration-300 hover:bg-gold hover:text-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light';
 
 /**

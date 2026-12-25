@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaBars, FaTimes, FaMoon, FaSun, FaCalendarAlt } from 'react-icons/fa';
 import SocialLinks from './SocialLinks';
-import { useScrollPosition } from '../hooks/useScrollPosition';
+import { useScrolled } from '../hooks/useScrolled';
 import { useTheme } from '../context/ThemeContext';
 import { site } from '../data/siteData';
 
@@ -22,10 +22,9 @@ const links = [
  * Includes logo, desktop links, theme toggle, Book-Now CTA and mobile menu.
  */
 export default function Navbar() {
-  const { y } = useScrollPosition();
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
-  const scrolled = y > 40;
+  const scrolled = useScrolled(40);
 
   const linkClass = ({ isActive }) =>
     `relative font-medium transition-colors duration-300 hover:text-gold
@@ -39,7 +38,7 @@ export default function Navbar() {
         border-b border-gold/40 ${scrolled ? 'py-2.5 shadow-lg' : 'py-[1.1875rem]'}`}
     >
       {/* The glass is its own layer: on the header itself it would trap the fixed phone menu inside */}
-      <div aria-hidden="true" className={`absolute inset-0 -z-10 backdrop-blur-lg backdrop-saturate-150 transition-colors duration-500 ${scrolled ? 'bg-maroon-deep/85' : 'bg-maroon-deep/50'}`} />
+      <div aria-hidden="true" className={`absolute inset-0 -z-10 transition-colors duration-500 lg:backdrop-blur-lg lg:backdrop-saturate-150 ${scrolled ? 'bg-maroon-deep/95 lg:bg-maroon-deep/85' : 'bg-maroon-deep/75 lg:bg-maroon-deep/50'}`} />
       <nav className="container-x flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5">
@@ -103,12 +102,12 @@ export default function Navbar() {
             <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 z-40 bg-dark/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-40 bg-dark/70 lg:hidden"
             />
             <motion.aside
               initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.3 }}
-              className="fixed right-0 top-0 z-50 h-[100dvh] w-[min(19rem,82vw)] overflow-y-auto border-l border-gold/40 bg-maroon-deep/80 backdrop-blur-xl backdrop-saturate-150 p-7 text-cream shadow-2xl lg:hidden"
+              className="fixed right-0 top-0 z-50 h-[100dvh] w-[min(19rem,82vw)] overflow-y-auto border-l border-gold/40 bg-maroon-deep/95 p-7 text-cream shadow-2xl lg:hidden"
             >
               <div className="mb-6 flex items-center justify-between">
                 <img src="/logo-mark.webp" width="400" height="109" alt="SASA Party Hall" className="h-9 w-auto" />

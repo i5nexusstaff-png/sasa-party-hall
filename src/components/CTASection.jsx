@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import GoldDust from './GoldDust';
 import RevealText from './RevealText';
+import Shine from './Shine';
 import { fadeUp, stagger } from '../utils/motion';
 
 /** Closing call-to-action: a warm light and gold dust drift behind the words. */
@@ -23,7 +24,7 @@ export default function CTASection() {
             உங்க வீட்டு விசேஷம்… எங்களுக்கு ஒரு கொண்டாட்டம்!
           </motion.p>
           <h2 className="mt-4 text-[1.65rem]/[2.1rem] sm:text-4xl lg:text-5xl font-bold text-white">
-            <RevealText text="Let's Make Your Event" /><motion.span variants={fadeUp} className="inline-block"><span className="text-shine">Unforgettable</span></motion.span>
+            <RevealText text="Let's Make Your Event" /><motion.span variants={fadeUp} className="inline-block"><Shine>Unforgettable</Shine></motion.span>
           </h2>
           <motion.p variants={fadeUp} className="mx-auto mt-5 max-w-xl text-cream/85">
             You bring the people you love. We bring the perfect celebration space.

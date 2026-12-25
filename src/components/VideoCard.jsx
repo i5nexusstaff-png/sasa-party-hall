@@ -103,7 +103,7 @@ export default function VideoCard({ video, className = '' }) {
         {near && (instagram ? <InstagramCover url={info.url} onShape={setTall} /> : <YoutubeCover id={info.id} tall={info.tall} />)}
         {tall && <span className="absolute inset-0 bg-gradient-to-t from-dark via-dark/30 to-transparent" />}
         <span className="absolute inset-0 grid place-items-center">
-          <span className="grid h-16 w-16 place-items-center xl:h-20 xl:w-20 rounded-full border border-white/70 bg-dark/40 text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-gold group-hover:text-dark group-hover:border-gold">
+          <span className="grid h-16 w-16 place-items-center xl:h-20 xl:w-20 rounded-full border border-white/70 bg-dark/55 text-white transition-colors duration-300 group-hover:bg-gold group-hover:text-dark group-hover:border-gold">
             <FaPlay size={20} className="ml-1" />
           </span>
         </span>

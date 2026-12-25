@@ -68,13 +68,17 @@
     @apply btn bg-gold text-dark hover:bg-gold-light;
   }
   .btn-outline {
-    @apply btn border border-gold/80 bg-white/10 text-gold backdrop-blur-sm hover:bg-gold hover:text-dark;
+    @apply btn border border-gold/80 bg-white/10 text-gold hover:bg-gold hover:text-dark;
   }
   .btn-dark {
     @apply btn bg-dark text-cream hover:bg-dark-soft;
   }
 
   /* ----- Frosted glass -----
+     Only .glass-dark really blurs: the browser has to redo a blur for every frame while
+     anything behind it moves. .glass and .glass-light lie on plain colour or a soft glow,
+     where a blur cannot be seen, so they are see-through without it. */
+  /*
      .glass        on maroon and dark sections
      .glass-dark   over photos: smoked, so white words stay readable
      .glass-light  on light sections (with .glow behind it); turns into .glass in dark mode */
@@ -82,8 +86,6 @@
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    -webkit-backdrop-filter: blur(16px) saturate(105%);
-    backdrop-filter: blur(16px) saturate(105%);
   }
   .glass-dark {
     background: linear-gradient(135deg, rgba(38, 8, 13, 0.58), rgba(38, 8, 13, 0.42));
@@ -96,8 +98,6 @@
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42));
     border: 1px solid rgba(255, 255, 255, 0.95);
     box-shadow: 0 0 0 1px rgba(154, 95, 20, 0.1), 0 20px 40px -24px rgba(74, 7, 16, 0.3);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    backdrop-filter: blur(16px) saturate(150%);
   }
   .dark .glass-light {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
@@ -201,7 +201,7 @@ details[open] > summary + div { animation: pageFade 0.45s cubic-bezier(0.16, 1, 
 
 /* Slow camera push on the hero photo */
 .ken-burns {
-  animation: ken-burns 26s ease-in-out infinite alternate;
+  animation: ken-burns 26s ease-out both; /* once: what never stops keeps the phone working */
 }
 @keyframes ken-burns {
   from { transform: scale(1.02); }
@@ -214,8 +214,9 @@ details[open] > summary + div { animation: pageFade 0.45s cubic-bezier(0.16, 1, 
   background: linear-gradient(105deg, #e8b65c 42%, #fff3cf 50%, #e8b65c 58%) 100% 0 / 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
-  animation: text-shine 8s ease-in-out 1.6s infinite;
 }
+/* Only while it can be seen (Shine.jsx) */
+.text-shine.on { animation: text-shine 8s ease-in-out 0.6s infinite; }
 @keyframes text-shine {
   0% { background-position: 100% 0; }
   35%, 100% { background-position: 0 0; }
@@ -259,7 +260,7 @@ details[open] > summary + div { animation: pageFade 0.45s cubic-bezier(0.16, 1, 
     transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1), rotate 0.35s ease-out, box-shadow 0.5s, border-color 0.4s;
   }
   /* Depth for the lean, and a light under the pointer (utils/pointerMotion.js) */
-  :has(> .card-lift) { perspective: 1000px; }
+  .lift-stage { perspective: 1000px; }
   .card-lift::after {
     content: '';
     position: absolute;
@@ -380,6 +381,13 @@ details[open] > summary + div { animation: pageFade 0.45s cubic-bezier(0.16, 1, 
   100% { opacity: 0; transform: translateY(40px); }
 }
 
+/* ===== Enquiry pop-up ===== */
+.enquiry { max-height: calc(100dvh - 2rem); }
+.enquiry::backdrop { background: rgba(38, 8, 13, 0.72); animation: enquiry-shade 0.35s ease-out; }
+.enquiry[open] { animation: enquiry-in 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes enquiry-in { from { opacity: 0; transform: translateY(2rem) scale(0.97); } }
+@keyframes enquiry-shade { from { opacity: 0; } }
+
 /* ===== Gallery ===== */
 
 /* Rows that span the screen; the photo under the pointer opens up */
@@ -420,6 +428,12 @@ details[open] > summary + div { animation: pageFade 0.45s cubic-bezier(0.16, 1, 
   .glass, .glass-dark { background: rgba(74, 7, 16, 0.9); }
   :is(.glass-light, .sm\:glass-light) { background: rgba(255, 255, 255, 0.92); }
   .dark :is(.glass-light, .sm\:glass-light) { background: #360d14; }
+}
+
+/* No blur on phones and tablets, nor on small labels: denser instead, so words stay readable */
+.glass-dark.no-frost { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(38, 8, 13, 0.68); }
+@media (max-width: 1023px) {
+  .glass-dark { backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(135deg, rgba(38, 8, 13, 0.76), rgba(38, 8, 13, 0.62)); }
 }
 
 /* ===== Reduced motion ===== */

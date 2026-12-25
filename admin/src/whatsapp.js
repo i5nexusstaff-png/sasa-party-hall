@@ -12,6 +12,9 @@ const chat = (phone, text) => `https://wa.me/${fullNumber(phone)}?text=${encodeU
 export const helloLink = (b) =>
   chat(b.phone, `Hello ${b.name}, this is SASA Party Hall about your booking for ${longDate(b.event_date)}, ${slotName(b.slot)}.`);
 
+export const leadLink = (l) =>
+  chat(l.phone, `Hello ${l.name}, this is SASA Party Hall. Thank you for your enquiry. Which date are you planning your event for?`);
+
 /** Opens the customer's chat with the confirmation and invoice written out, ready to send. */
 export function invoiceLink(b) {
   const amounts = b.bill ? billText(b.bill) : b.price != null ? [`*Total: ${rupees(b.price)}*`] : [];

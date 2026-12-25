@@ -38,6 +38,19 @@ create unique index if not exists one_morning_per_day on public.bookings (event_
 create unique index if not exists one_night_per_day on public.bookings (event_date)
   where status in ('confirmed', 'blocked') and slot in ('night', 'full');
 
+-- ----------------------------------------------------------------- Leads
+-- Sent with the enquiry pop-up on the website. Visitors can add one, never read them.
+create table if not exists public.leads (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null check (length(name) between 1 and 100),
+  phone      text not null check (length(phone) between 7 and 15),
+  email      text not null default '' check (length(email) <= 200),
+  page       text not null default '' check (length(page) <= 100),  -- where on the website it was sent
+  status     text not null default 'new' check (status in ('new', 'contacted', 'booked', 'closed')),
+  created_at timestamptz not null default now()
+);
+create index if not exists leads_created on public.leads (created_at desc);
+
 -- ----------------------------------------------------------------- Rates
 -- Usual price of each slot. Empty price = website says "Contact us for price".
 create table if not exists public.slot_rates (
@@ -330,9 +343,45 @@ begin
   return upper(left(new_id::text, 8));
 end $$;
 
+-- Enquiry pop-up. The same phone number again within a day is not a second lead.
+create or replace function public.save_lead(p_name text, p_phone text, p_email text default '', p_page text default '')
+returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  digits text := regexp_replace(coalesce(p_phone, ''), '\D', '', 'g');
+  known uuid;
+begin
+  if length(trim(coalesce(p_name, ''))) not between 1 and 100 then
+    raise exception 'Please enter your name.';
+  end if;
+  if trim(coalesce(p_phone, '')) !~ '^[0-9+ -]{7,15}$' or length(digits) < 7 then
+    raise exception 'Please enter a valid phone number.';
+  end if;
+  if trim(coalesce(p_email, '')) <> '' and (length(trim(p_email)) > 200 or trim(p_email) !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$') then
+    raise exception 'Please enter a valid email, or leave it empty.';
+  end if;
+
+  select l.id into known from public.leads l
+    where right(regexp_replace(l.phone, '\D', '', 'g'), 10) = right(digits, 10) and l.created_at > now() - interval '1 day'
+    limit 1;
+  if known is not null then
+    update public.leads set email = trim(p_email) where id = known and email = '' and trim(coalesce(p_email, '')) <> '';
+    return;
+  end if;
+  -- Keeps a script from filling the list
+  if (select count(*) from public.leads l where l.created_at > now() - interval '1 hour') >= 100 then
+    raise exception 'We are receiving many enquiries. Please call or WhatsApp us.';
+  end if;
+
+  insert into public.leads (name, phone, email, page)
+  values (trim(p_name), trim(p_phone), trim(coalesce(p_email, '')), left(coalesce(p_page, ''), 100));
+end $$;
+
 -- ------------------------------------------------------------ Permissions
 alter table public.admins         enable row level security;
 alter table public.bookings       enable row level security;
+alter table public.leads          enable row level security;
 alter table public.slot_rates     enable row level security;
 alter table public.date_rates     enable row level security;
 alter table public.special_dates  enable row level security;
@@ -342,23 +391,24 @@ alter table public.gallery_photos enable row level security;
 alter table public.testimonials   enable row level security;
 alter table public.site_settings  enable row level security;
 
-revoke all on public.admins, public.bookings, public.slot_rates, public.date_rates, public.special_dates,
+revoke all on public.admins, public.bookings, public.leads, public.slot_rates, public.date_rates, public.special_dates,
   public.billing_items, public.ads, public.gallery_photos, public.testimonials, public.site_settings from anon, authenticated;
 grant select on public.slot_rates, public.billing_items, public.ads, public.gallery_photos, public.testimonials, public.site_settings to anon;
-grant select, insert, update, delete on public.bookings, public.slot_rates, public.date_rates, public.special_dates,
+grant select, insert, update, delete on public.bookings, public.leads, public.slot_rates, public.date_rates, public.special_dates,
   public.billing_items, public.ads, public.gallery_photos, public.testimonials, public.site_settings to authenticated;
 
 revoke execute on function public.is_admin(), public.get_availability(date, date), public.make_bill(int, int, int, jsonb),
+  public.save_lead(text, text, text, text),
   public.request_booking(date, text, text, text, text, text, int, text, jsonb, bigint) from public, anon, authenticated;
 grant execute on function public.is_admin() to authenticated;
-grant execute on function public.get_availability(date, date),
+grant execute on function public.get_availability(date, date), public.save_lead(text, text, text, text),
   public.request_booking(date, text, text, text, text, text, int, text, jsonb, bigint) to anon, authenticated;
 
 do $$
 declare t text;
 begin
   -- Admins can do everything
-  foreach t in array array['bookings', 'slot_rates', 'date_rates', 'special_dates', 'billing_items', 'ads', 'gallery_photos', 'testimonials', 'site_settings'] loop
+  foreach t in array array['bookings', 'leads', 'slot_rates', 'date_rates', 'special_dates', 'billing_items', 'ads', 'gallery_photos', 'testimonials', 'site_settings'] loop
     execute format('drop policy if exists "admin full access" on public.%I', t);
     execute format('create policy "admin full access" on public.%I for all to authenticated
                     using ((select public.is_admin())) with check ((select public.is_admin()))', t);

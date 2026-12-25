@@ -77,6 +77,12 @@ Admin > **Dates & Rates > Booking offer**. Enter a percent, for example 10. The 
 and the offer price. You can limit it to a range of event dates, and choose if special dates get it too. The offer also
 applies to a price typed for one date. Requests already received keep the price the customer saw.
 
+## Enquiry pop-up and leads
+
+A form with name, phone and optional email opens by itself after 25 seconds on the website, once per visit. Not on the
+booking page, and not for a month after someone has sent it. Change the time at the top of
+`src/components/EnquiryPopup.jsx`. Enquiries are in Admin > **Leads**, with **Download Excel**.
+
 ## Testimonials
 
 Admin > **Testimonials**. Paste an Instagram reel or YouTube link and press **Add video**. The video appears on the Home

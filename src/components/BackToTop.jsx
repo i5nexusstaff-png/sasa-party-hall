@@ -1,13 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaArrowUp } from 'react-icons/fa';
-import { useScrollPosition } from '../hooks/useScrollPosition';
+import { useScrolled } from '../hooks/useScrolled';
 
 /**
  * Floating button that scrolls back to the top — appears after scrolling down.
  */
 export default function BackToTop() {
-  const { y } = useScrollPosition();
-  const visible = y > 500;
+  const visible = useScrolled(500);
 
   return (
     <AnimatePresence>
@@ -19,7 +18,7 @@ export default function BackToTop() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
           className="fixed bottom-6 left-6 z-40 hidden h-12 w-12 place-items-center rounded-full lg:grid
-                     border border-gold/60 bg-maroon-deep/75 text-gold-light backdrop-blur-md shadow-soft transition-colors hover:bg-gold hover:text-dark"
+                     border border-gold/60 bg-maroon-deep/85 text-gold-light shadow-soft transition-colors hover:bg-gold hover:text-dark"
         >
           <FaArrowUp />
         </motion.button>

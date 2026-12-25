@@ -5,7 +5,7 @@ of sasapartyhall.com changes: its folder, its page rules, /admin and /test. Cert
 and every other rule stay as they are.
 
     python3 nginx_go_live.py FILE      writes the new settings into FILE
-Exit code 3: FILE has no https server for the domain. 4: already done.
+Exit code 3: FILE has no https server for the domain. 4: nothing to change.
 """
 import glob
 import os
@@ -35,7 +35,7 @@ RULES = r"""
     location = /404.html { internal; }
 
     # Files with a fingerprint in their name never change
-    location /assets/ {
+    location ^~ /assets/ {
         try_files $uri =404;
         add_header Cache-Control "public, max-age=31536000, immutable";
     }
@@ -189,13 +189,29 @@ def https_server(text):
     return found[0] if found else None
 
 
+def block(charset, gzip):
+    return f'    {MARK}\n    root {FOLDER}/main;\n{charset}{RULES}{gzip}    {END}\n'
+
+
+def http2(body):
+    """Lets a browser fetch many photos over one connection. nginx before 1.25 wants it on the listen line."""
+    if re.search(r'^\s*http2\s+on;', body, flags=re.M):
+        return body
+    return re.sub(r'^(\s*listen\s+[^;#\n]*\bssl\b)(?![^;\n]*\bhttp2\b)([^;\n]*;)', r'\1 http2\2', body, flags=re.M)
+
+
 def go_live(text):
     where = https_server(text)
     if not where:
         return None
     body = text[where[0]:where[1]]
     if MARK in body:
-        return text
+        # Set up before: only bring this part up to date
+        a, b = body.index(MARK), body.index(END) + len(END)
+        gzip = GZIP if 'gzip on;' in body[a:b] else ''
+        charset = '    charset utf-8;\n' if 'charset' in body[a:b] else ''
+        body = body[:a] + block(charset, gzip).strip() + body[b:]
+        return text[:where[0]] + http2(body) + text[where[1]:]
     body = with_includes(body)
 
     keep, at, has = [], 0, set()
@@ -218,14 +234,9 @@ def go_live(text):
     rest = re.sub(r'^[ \t]*# (' + '|'.join(map(re.escape, NOTES)) + r').*\n?', '', rest, flags=re.M)
     rest = re.sub(r'(\n[ \t]*){3,}', '\n\n    ', rest).rstrip()
 
-    new = f'\n\n    {MARK}\n    root {FOLDER}/main;\n'
-    if 'charset' not in has:
-        new += '    charset utf-8;\n'
-    new += RULES
-    if not any(h.startswith('gzip') for h in has):
-        new += GZIP
-    new += f'    {END}\n'
-    return text[:where[0]] + rest + new + text[where[1]:]
+    charset = '' if 'charset' in has else '    charset utf-8;\n'
+    gzip = '' if any(h.startswith('gzip') for h in has) else GZIP
+    return text[:where[0]] + http2(rest) + '\n\n' + block(charset, gzip) + text[where[1]:]
 
 
 if __name__ == '__main__':

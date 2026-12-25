@@ -4,7 +4,7 @@ import { zoomIn } from '../utils/motion';
 /** Service card: the icon badge fills with maroon on hover. */
 export default function ServiceCard({ icon: Icon, title, desc }) {
   return (
-    <motion.div variants={zoomIn} className="group">
+    <motion.div variants={zoomIn} className="group lift-stage">
       <div className="card-lift h-full max-sm:flex max-sm:items-center max-sm:gap-4 p-4 sm:glass-light sm:rounded-2xl sm:p-7 lg:p-8">
         <div
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-maroon/10 text-xl sm:mb-5 sm:h-14 sm:w-14 sm:text-2xl text-maroon

@@ -13,7 +13,6 @@ export default function GoldDust({ count = 60, className = '' }) {
     const pen = el.getContext('2d');
     if (!pen) return undefined;
     const phone = window.innerWidth < 768;
-    const density = Math.min(window.devicePixelRatio || 1, 1.5);
     let W = 0;
     let H = 0;
 
@@ -29,7 +28,7 @@ export default function GoldDust({ count = 60, className = '' }) {
     g.fillStyle = light;
     g.fillRect(0, 0, 64, 64);
 
-    const specks = Array.from({ length: phone ? Math.round(count * 0.45) : count }, () => {
+    const specks = Array.from({ length: phone ? Math.round(count * 0.35) : count }, () => {
       const near = Math.random();
       return {
         x: Math.random(), y: Math.random(), dx: 0, dy: 0,
@@ -41,9 +40,8 @@ export default function GoldDust({ count = 60, className = '' }) {
     const measure = () => {
       W = el.clientWidth;
       H = el.clientHeight;
-      el.width = W * density;
-      el.height = H * density;
-      pen.setTransform(density, 0, 0, density, 0, 0);
+      el.width = W; // the specks are soft: more pixels cost time and show nothing
+      el.height = H;
     };
     const mouse = { x: -999, y: -999 };
     const move = (e) => {
@@ -55,7 +53,10 @@ export default function GoldDust({ count = 60, className = '' }) {
 
     let frame = 0;
     let last = 0;
+    const pause = phone ? 30 : 0; // milliseconds between drawings
     const draw = (now) => {
+      frame = requestAnimationFrame(draw);
+      if (now - last < pause) return;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       pen.clearRect(0, 0, W, H);
@@ -75,7 +76,6 @@ export default function GoldDust({ count = 60, className = '' }) {
         pen.globalAlpha = s.alpha * (0.65 + 0.35 * Math.sin(s.sway * 2.3));
         pen.drawImage(glow, x + s.dx - s.size / 2, y + s.dy - s.size / 2, s.size, s.size);
       });
-      frame = requestAnimationFrame(draw);
     };
 
     measure();

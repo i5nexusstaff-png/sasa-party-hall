@@ -286,7 +286,7 @@ function HowItWorks() {
     <section className="section glow bg-white dark:bg-dark-soft">
       <div className="container-x">
         <SectionTitle eyebrow="Simple Booking" title="How to Book SASA Party Hall" subtitle="Four steps, about a minute, and no payment online." />
-        <ol className="mx-auto grid max-w-[88rem] gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
+        <ol className="lift-stage mx-auto grid max-w-[88rem] gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
           {steps.map(([title, text], i) => (
             <li key={title} className="glass-light card-lift rounded-2xl p-5 sm:p-7">
               <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-gold-gradient font-bold text-dark">{i + 1}</span>

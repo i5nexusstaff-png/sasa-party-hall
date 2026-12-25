@@ -38,8 +38,7 @@ export function startPointerMotion() {
     el.style.translate = '';
   };
 
-  document.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' || calm.matches) return;
+  const follow = (e) => {
     const target = e.target instanceof Element ? e.target : null;
     to.x = e.clientX;
     to.y = e.clientY;
@@ -73,6 +72,14 @@ export function startPointerMotion() {
       const y = e.clientY - box.top - box.height / 2;
       button.style.translate = `${(x * 0.16).toFixed(1)}px ${(y * 0.28).toFixed(1)}px`;
     }
+  };
+
+  // A mouse reports far more often than the screen is drawn: only the latest place counts
+  let latest = null;
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || calm.matches) return;
+    if (!latest) requestAnimationFrame(() => { follow(latest); latest = null; });
+    latest = e;
   }, { passive: true });
 
   document.documentElement.addEventListener('pointerleave', () => {

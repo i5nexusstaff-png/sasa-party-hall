@@ -8,7 +8,7 @@ export default function FeatureCard({ icon: Icon, title, desc }) {
   return (
     <motion.div
       variants={fadeUp}
-      className="group"
+      className="group lift-stage"
     >
       <div className="card-lift h-full max-sm:flex max-sm:items-center max-sm:gap-5 p-4 sm:glass-light sm:rounded-2xl sm:p-7 sm:text-left lg:p-9">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/60 text-xl text-maroon transition-colors duration-500

@@ -48,7 +48,7 @@ export default function Services() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.1 }}
-            className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
+            className="lift-stage grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
           >
             {celebrations.map((c) => (
               <motion.article key={c.id} id={c.id} variants={fadeUp} className="scroll-mt-28 glass-light card-lift rounded-2xl p-5 sm:p-7">

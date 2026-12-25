@@ -27,7 +27,7 @@ export default function OfferSection() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.4 }}
-          className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center"
+          className="lift-stage mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center"
         >
           {offer.gifts.map((g) => {
             const Icon = icons[g.icon];

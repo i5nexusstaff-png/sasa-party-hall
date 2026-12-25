@@ -120,7 +120,7 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-dark/10 to-transparent" />
                 <span aria-hidden="true" className="pointer-events-none absolute inset-1 scale-105 rounded-lg border border-gold/80 opacity-0 transition duration-700 group-hover:scale-100 group-hover:opacity-100" />
-                <div className="glass-dark absolute inset-x-2.5 bottom-2.5 rounded-lg px-2 py-3 text-center">
+                <div className="glass-dark no-frost absolute inset-x-2.5 bottom-2.5 rounded-lg px-2 py-3 text-center">
                   <h3 className="font-heading text-xl font-semibold text-white md:max-lg:text-base md:max-lg:leading-tight">{ev.title}</h3>
                   <p className="mt-1 overflow-hidden text-sm text-cream/85 sm:max-h-0 sm:opacity-0
                                 transition-all duration-500 sm:group-hover:max-h-24 sm:group-hover:opacity-100">
