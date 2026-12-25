@@ -5,7 +5,7 @@ import { connected, rpc } from '../lib/api';
 import { site } from '../data/siteData';
 
 const AFTER = 25; // seconds on the website before it opens
-const REST = 30 * 24 * 60 * 60 * 1000; // not shown again for a month after an enquiry
+const REST = 24 * 60 * 60 * 1000; // not shown again for a day after an enquiry
 
 const fields = [
   { name: 'name', label: 'Name', icon: FaUser, type: 'text', autoComplete: 'name', maxLength: 100 },
@@ -15,12 +15,13 @@ const fields = [
 const empty = { name: '', phone: '', email: '' };
 
 // Storage can be switched off in the browser: the form then simply works without a memory
-const read = (box, key) => { try { return box().getItem(key); } catch { return null; } };
-const write = (box, key, value) => { try { box().setItem(key, value); } catch { /* nothing to do */ } };
-const visit = () => sessionStorage;
-const device = () => localStorage;
+const SENT = 'sasa-enquiry-sent';
+const sentLately = () => { try { return Date.now() - Number(localStorage.getItem(SENT) || 0) < REST; } catch { return false; } };
+const noteSent = () => { try { localStorage.setItem(SENT, String(Date.now())); } catch { /* nothing to do */ } };
 
-const done = () => read(visit, 'sasa-enquiry') || Date.now() - Number(read(device, 'sasa-enquiry-sent') || 0) < REST;
+// Kept outside the page parts: both go on from page to page, and start again when the website is opened or refreshed
+let time = 0; // seconds
+let shown = false;
 
 /** Something the visitor is in the middle of: another window, the menu, or typing. */
 const occupied = () =>
@@ -43,7 +44,8 @@ const whatsapp = (form) =>
 
 /**
  * Enquiry form that opens by itself after 25 seconds on the website, counted over all pages
- * and only while the tab is in front. Once per visit, and never on the booking page.
+ * and only while the tab is in front. Closing it keeps it closed until the website is opened
+ * or refreshed again. Never on the booking page.
  * Enquiries are saved as leads for the admin website (save_lead in supabase/setup.sql).
  */
 export default function EnquiryPopup() {
@@ -54,17 +56,15 @@ export default function EnquiryPopup() {
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('ready'); // ready | sending | sent
   const box = useRef(null);
-  const trap = useRef(null);
 
   useEffect(() => {
-    if (!connected || open || booking || done()) return undefined;
+    if (!connected || open || booking || shown || sentLately()) return undefined;
     const t = setInterval(() => {
       if (document.hidden) return;
-      const time = Number(read(visit, 'sasa-time') || 0) + 1;
-      write(visit, 'sasa-time', String(time));
+      time += 1;
       if (time < AFTER || occupied()) return;
       clearInterval(t);
-      write(visit, 'sasa-enquiry', 'shown');
+      shown = true;
       setOpen(true);
     }, 1000);
     return () => clearInterval(t);
@@ -92,11 +92,8 @@ export default function EnquiryPopup() {
     }
     setState('sending');
     try {
-      // People never see the extra field; programs that fill in every form do
-      if (!trap.current.value) {
-        await rpc('save_lead', { p_name: form.name.trim(), p_phone: form.phone.trim(), p_email: form.email.trim(), p_page: pathname });
-      }
-      write(device, 'sasa-enquiry-sent', String(Date.now()));
+      await rpc('save_lead', { p_name: form.name.trim(), p_phone: form.phone.trim(), p_email: form.email.trim(), p_page: pathname });
+      noteSent();
       setState('sent');
     } catch (problem) {
       setState('ready');
@@ -161,7 +158,6 @@ export default function EnquiryPopup() {
                 {errors[name] && <p id={`e-${name}-error`} className="mt-1 text-sm text-red-700 dark:text-red-300">{errors[name]}</p>}
               </div>
             ))}
-            <input ref={trap} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[999rem] h-px w-px" />
           </div>
           {errors.submit && (
             <div role="alert" className="mt-4 rounded-xl border border-red-700/40 bg-red-50 p-4 text-sm text-red-800">

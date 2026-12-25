@@ -52,6 +52,19 @@ export default function Leads({ onLeads }) {
     if (data) onLeads(data.filter((l) => l.status === 'new').length);
   }, [data, onLeads]);
 
+  // New enquiries appear by themselves, also when coming back to this window
+  useEffect(() => {
+    const look = () => document.hidden || reload();
+    const t = setInterval(look, 20000);
+    window.addEventListener('focus', look);
+    document.addEventListener('visibilitychange', look);
+    return () => {
+      clearInterval(t);
+      window.removeEventListener('focus', look);
+      document.removeEventListener('visibilitychange', look);
+    };
+  }, [reload]);
+
   const wanted = search.trim().toLowerCase();
   const digits = wanted.replace(/[\s+-]/g, '');
   const shown = leads.filter((l) =>
@@ -71,7 +84,7 @@ export default function Leads({ onLeads }) {
   return (
     <>
       <Title
-        note="People who left their number in the enquiry pop-up on the website. Newest first."
+        note="People who left their number in the enquiry pop-up on the website. Newest first. New ones appear by themselves."
         action={
           <button type="button" disabled={excel.busy} onClick={() => excel.act(exportLeads)} className="b-main max-sm:w-full">
             <FaFileExcel /> {excel.busy ? 'Preparing…' : 'Download Excel'}

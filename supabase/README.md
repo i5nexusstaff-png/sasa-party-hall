@@ -79,8 +79,8 @@ applies to a price typed for one date. Requests already received keep the price 
 
 ## Enquiry pop-up and leads
 
-A form with name, phone and optional email opens by itself after 25 seconds on the website, once per visit. Not on the
-booking page, and not for a month after someone has sent it. Change the time at the top of
+A form with name, phone and optional email opens by itself after 25 seconds on the website, and again after it is
+opened or refreshed. Not on the booking page, and not for a day after someone has sent it. Change the time at the top of
 `src/components/EnquiryPopup.jsx`. Enquiries are in Admin > **Leads**, with **Download Excel**.
 
 ## Testimonials
